@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us – Morphis Excellence Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0D1F3C;--navy-mid:#1A3460;--accent:#1E6BAC;--accent-light:#4A9DD4;--steel:#C8D6E5;--off-white:#F7F5F0;--warm-white:#FDFCFA;--text-muted:#6B7A8D;--gold:#B8935A;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--navy);overflow-x:hidden;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,31,60,0.96);backdrop-filter:blur(8px);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid rgba(200,214,229,0.15);}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;letter-spacing:0.02em;}
+  .nav-logo span{color:var(--accent-light);}
+  .nav-links{display:flex;gap:2.5rem;list-style:none;}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{background:var(--accent);color:#fff;border:none;padding:0.55rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;}
+
+  .page-hero{padding-top:68px;background:var(--navy);min-height:50vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;}
+  .page-hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(30,107,172,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(30,107,172,0.06) 1px,transparent 1px);background-size:60px 60px;}
+  .page-hero-glow{position:absolute;top:-100px;right:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(30,107,172,0.14) 0%,transparent 65%);}
+  .page-hero-inner{position:relative;z-index:2;padding:5rem 8vw 4.5rem;max-width:1100px;margin:0 auto;width:100%;}
+  .breadcrumb{display:flex;align-items:center;gap:10px;font-size:0.78rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+  .breadcrumb a{color:rgba(255,255,255,0.4);text-decoration:none;}
+  .page-eyebrow{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-light);margin-bottom:1rem;}
+  .page-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,3.8vw,3.4rem);font-weight:500;color:#fff;line-height:1.18;max-width:680px;margin-bottom:1rem;}
+  .page-title em{font-style:italic;color:var(--accent-light);}
+  .page-subtitle{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.8;max-width:580px;}
+  .gold-bar{height:4px;background:linear-gradient(90deg,var(--gold) 0%,var(--accent-light) 100%);}
+
+  .contact-section{padding:6rem 8vw;}
+  .contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+  .section-label{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+  .contact-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:1.2rem;}
+  .contact-body{font-size:0.97rem;font-weight:300;color:var(--text-muted);line-height:1.85;margin-bottom:2.5rem;}
+  .contact-details{display:flex;flex-direction:column;gap:1.5rem;}
+  .contact-item{display:flex;gap:1.5rem;align-items:start;}
+  .contact-item-label{font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);min-width:80px;padding-top:0.1rem;}
+  .contact-item-value{font-size:1rem;font-weight:400;color:var(--navy);}
+  .contact-item-value a{color:var(--accent);text-decoration:none;}
+  .contact-item-value a:hover{color:var(--accent-light);}
+
+  .contact-form-area{background:var(--off-white);border:1px solid #D8D0C4;padding:3rem;}
+  .form-note{font-size:0.88rem;font-weight:300;color:var(--text-muted);line-height:1.7;margin-bottom:2rem;font-style:italic;}
+  .form-group{margin-bottom:1.5rem;}
+  .form-label{display:block;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy);margin-bottom:0.5rem;}
+  .form-input{width:100%;padding:0.8rem 1rem;border:1px solid #D8D0C4;background:var(--warm-white);font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:300;color:var(--navy);outline:none;transition:border-color 0.2s;}
+  .form-input:focus{border-color:var(--accent);}
+  textarea.form-input{resize:vertical;min-height:140px;}
+  .form-submit{background:var(--accent);color:#fff;border:none;padding:0.9rem 2.5rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;width:100%;}
+  .form-submit:hover{background:var(--accent-light);}
+  .form-privacy{font-size:0.78rem;font-weight:300;color:var(--text-muted);margin-top:1rem;line-height:1.6;}
+
+  .commitment-strip{padding:5rem 8vw;background:var(--navy);}
+  .commitment-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(200,214,229,0.1);}
+  .commitment-item{background:rgba(255,255,255,0.03);padding:2.5rem 2rem;}
+  .commitment-title{font-size:0.95rem;font-weight:500;color:#fff;margin-bottom:0.7rem;line-height:1.35;}
+  .commitment-text{font-size:0.87rem;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.75;}
+
+  footer{background:var(--navy);padding:2.5rem 8vw;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(200,214,229,0.1);}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:0.95rem;color:rgba(255,255,255,0.5);}
+  .footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.3);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Morphis <span>Excellence Partners</span></div>
+  <ul class="nav-links">
+    <li><a href="about-us.html">About</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="maturity-assessments.html">Assessments</a></li>
+    <li><a href="#">Morphis Academy</a></li>
+  </ul>
+  <button class="nav-cta">Contact Us</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></div>
+    <div class="page-eyebrow">Get in Touch</div>
+    <h1 class="page-title">A direct conversation. <em>No intake forms. No junior screening.</em></h1>
+    <p class="page-subtitle">When you contact Morphis Excellence Partners, you speak to a principal from the first conversation. Tell us what you are dealing with — we will tell you honestly whether and how we can help.</p>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<section class="contact-section">
+  <div class="contact-inner">
+    <div>
+      <div class="section-label">Contact Details</div>
+      <h2 class="contact-headline">We are based in Europe and work across Europe and the Middle East.</h2>
+      <p class="contact-body">We keep the first conversation simple. Tell us about your organisation, the challenge you are facing, and what you are hoping to achieve. We will respond within one business day — from a principal, not from a team inbox.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value"><a href="mailto:morphis@morphisconsulting.com">morphis@morphisconsulting.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-value">+386 41 41 47 58</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">LinkedIn</div>
+          <div class="contact-item-value"><a href="https://www.linkedin.com/company/morphisconsulting/" target="_blank">Morphis Excellence Partners</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Geography</div>
+          <div class="contact-item-value">Primary: Europe · Secondary: Middle East</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Languages</div>
+          <div class="contact-item-value">English · Greek</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form-area">
+        <div class="section-label">Send a Message</div>
+        <p class="form-note">This form is for preview purposes. On the live site, messages will be delivered directly to a principal.</p>
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Full name and title">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Organisation</label>
+          <input type="text" class="form-input" placeholder="Company name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">What are you looking to achieve?</label>
+          <textarea class="form-input" placeholder="Briefly describe the challenge or opportunity you are working on..."></textarea>
+        </div>
+        <button class="form-submit">Send Message</button>
+        <p class="form-privacy">Your information is treated with complete confidentiality and will not be shared with any third party.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="commitment-strip">
+  <div class="commitment-inner">
+    <div class="commitment-item">
+      <div class="commitment-title">You will speak to a principal.</div>
+      <p class="commitment-text">Not a business development executive. Not a junior consultant. The first conversation is with someone who has led this work — and who can tell you immediately whether we are the right fit.</p>
+    </div>
+    <div class="commitment-item">
+      <div class="commitment-title">We respond within one business day.</div>
+      <p class="commitment-text">We do not run complex intake processes. If your situation is relevant to our practice, we will say so quickly. If it is not, we will tell you that too — and suggest where to look.</p>
+    </div>
+    <div class="commitment-item">
+      <div class="commitment-title">No proposal without a proper diagnosis.</div>
+      <p class="commitment-text">We do not produce credentials decks or scoping proposals before we understand the situation. The first conversation is a conversation — not a pitch.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Morphis Excellence Partners Ltd</div>
+  <div class="footer-copy">Europe &amp; Middle East · morphisexcellence.com</div>
+</footer>
+
+</body>
+</html>

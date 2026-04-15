@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Total Productive Maintenance (TPM) Maturity Assessment – Morphis Excellence Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {--navy:#0D1F3C;--navy-mid:#1A3460;--accent:#1E6BAC;--accent-light:#4A9DD4;--steel:#C8D6E5;--off-white:#F7F5F0;--warm-white:#FDFCFA;--text-muted:#6B7A8D;--gold:#B8935A;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--navy);overflow-x:hidden;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,31,60,0.96);backdrop-filter:blur(8px);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid rgba(200,214,229,0.15);}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;letter-spacing:0.02em;}
+  .nav-logo span{color:var(--accent-light);}
+  .nav-links{display:flex;gap:2.5rem;list-style:none;}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover,.nav-links a.active{color:#fff;}
+  .nav-cta{background:var(--accent);color:#fff;border:none;padding:0.55rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;}
+  .nav-cta:hover{background:var(--accent-light);}
+  .page-hero{padding-top:68px;background:var(--navy);min-height:52vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;}
+  .page-hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(30,107,172,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(30,107,172,0.06) 1px,transparent 1px);background-size:60px 60px;}
+  .page-hero-glow{position:absolute;top:-100px;right:-100px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(30,107,172,0.14) 0%,transparent 65%);}
+  .page-hero-inner{position:relative;z-index:2;padding:5rem 8vw 4.5rem;max-width:1100px;margin:0 auto;width:100%;}
+  .breadcrumb{display:flex;align-items:center;gap:10px;font-size:0.78rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+  .breadcrumb a{color:rgba(255,255,255,0.4);text-decoration:none;}
+  .page-eyebrow{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-light);margin-bottom:1rem;}
+  .page-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:500;color:#fff;line-height:1.18;max-width:760px;margin-bottom:1rem;}
+  .page-subtitle{font-size:1rem;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;max-width:620px;margin-bottom:2rem;}
+  .ip-hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(184,147,90,0.15);border:1px solid rgba(184,147,90,0.4);padding:0.45rem 1.2rem;}
+  .ip-hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  .ip-hero-badge-text{font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);}
+  .gold-bar{height:4px;background:linear-gradient(90deg,var(--gold) 0%,var(--accent-light) 100%);}
+  .section-label{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+  .assess-intro{padding:5.5rem 8vw;}
+  .assess-intro-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:3fr 2fr;gap:5rem;align-items:start;}
+  .assess-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:1.5rem;}
+  .assess-body p{font-size:0.97rem;font-weight:300;color:var(--text-muted);line-height:1.85;margin-bottom:1.2rem;}
+  .assess-body p strong{font-weight:500;color:var(--navy);}
+  .assess-at-glance{background:var(--off-white);border:1px solid #D8D0C4;padding:2rem;}
+  .at-glance-title{font-size:0.78rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);margin-bottom:1.5rem;padding-bottom:0.8rem;border-bottom:1px solid #D8D0C4;}
+  .at-glance-item{display:flex;gap:1rem;margin-bottom:1.2rem;align-items:start;}
+  .at-glance-label{font-size:0.78rem;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;min-width:100px;padding-top:0.1rem;}
+  .at-glance-value{font-size:0.88rem;font-weight:400;color:var(--navy);line-height:1.5;}
+  .answers-section{padding:5rem 8vw;background:var(--navy);}
+  .answers-inner{max-width:1100px;margin:0 auto;}
+  .answers-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:#fff;line-height:1.3;margin-bottom:3rem;max-width:640px;}
+  .answers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(200,214,229,0.1);}
+  .answer-item{background:rgba(255,255,255,0.03);padding:2rem 1.8rem;border-bottom:2px solid transparent;transition:background 0.3s,border-color 0.3s;}
+  .answer-item:hover{background:rgba(255,255,255,0.08);border-bottom-color:var(--accent-light);}
+  .answer-verb{font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-light);margin-bottom:0.7rem;}
+  .answer-text{font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.7;}
+  .themes-section{padding:5.5rem 8vw;background:var(--off-white);}
+  .themes-inner{max-width:1100px;margin:0 auto;}
+  .themes-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:0.5rem;}
+  .themes-note{font-size:0.88rem;font-weight:300;color:var(--text-muted);line-height:1.7;max-width:700px;margin-top:0.8rem;margin-bottom:3rem;font-style:italic;}
+  .themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#D8D0C4;}
+  .theme-card{background:var(--warm-white);padding:2.2rem 2rem;}
+  .theme-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:400;color:var(--steel);line-height:1;margin-bottom:0.8rem;}
+  .theme-name{font-size:0.95rem;font-weight:500;color:var(--navy);margin-bottom:0.6rem;line-height:1.3;}
+  .theme-why{font-size:0.85rem;font-weight:300;color:var(--text-muted);line-height:1.7;}
+  .theme-weight{display:inline-block;font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);background:rgba(30,107,172,0.08);padding:0.2rem 0.7rem;margin-bottom:0.7rem;}
+  .stakeholder-section{padding:5rem 8vw;background:var(--warm-white);}
+  .stakeholder-inner{max-width:1100px;margin:0 auto;}
+  .stakeholder-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:3rem;}
+  .stakeholder-grid{display:flex;flex-direction:column;gap:1px;background:#D8D0C4;}
+  .stakeholder-row{background:var(--warm-white);display:grid;grid-template-columns:200px 1fr;gap:0;}
+  .stakeholder-role{padding:1.5rem 2rem;background:var(--off-white);display:flex;align-items:center;border-right:1px solid #D8D0C4;}
+  .role-text{font-size:0.88rem;font-weight:500;color:var(--navy);line-height:1.35;}
+  .stakeholder-value{padding:1.5rem 2rem;font-size:0.9rem;font-weight:300;color:var(--text-muted);line-height:1.7;}
+  .ip-section{padding:4rem 8vw;background:var(--navy-mid);}
+  .ip-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+  .ip-headline{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.2vw,1.9rem);font-weight:500;color:#fff;line-height:1.35;margin-bottom:1rem;}
+  .ip-body{font-size:0.92rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.8;}
+  .ip-proof{display:flex;flex-direction:column;gap:1rem;}
+  .ip-proof-item{display:flex;gap:1rem;align-items:start;padding:1.2rem 1.5rem;border:1px solid rgba(200,214,229,0.15);}
+  .ip-proof-marker{color:var(--accent-light);font-size:1rem;flex-shrink:0;margin-top:0.1rem;}
+  .ip-proof-text{font-size:0.88rem;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.6;}
+  .assess-nav{padding:2.5rem 8vw;background:var(--off-white);border-top:1px solid #D8D0C4;}
+  .assess-nav-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+  .assess-nav-label{font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem;}
+  .assess-nav-name{font-size:0.95rem;font-weight:500;color:var(--navy);}
+  .assess-nav-link{text-decoration:none;}
+  .assess-nav-link:hover .assess-nav-name{color:var(--accent);}
+  .cta-section{background:var(--navy);padding:6rem 8vw;text-align:center;position:relative;overflow:hidden;}
+  .cta-section::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:80px 80px;}
+  .cta-inner{position:relative;z-index:2;max-width:640px;margin:0 auto;}
+  .cta-headline{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:500;color:#fff;line-height:1.25;margin-bottom:1.2rem;}
+  .cta-sub{font-size:0.97rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:2.5rem;}
+  .btn-primary{background:var(--accent);color:#fff;padding:0.9rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block;}
+  .btn-primary:hover{background:var(--accent-light);}
+  .btn-secondary{display:inline-block;margin-left:1.5rem;color:rgba(255,255,255,0.6);font-size:0.88rem;text-decoration:none;transition:color 0.2s;}
+  .btn-secondary:hover{color:#fff;}
+  footer{background:var(--navy);padding:2.5rem 8vw;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(200,214,229,0.1);}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:0.95rem;color:rgba(255,255,255,0.5);}
+  .footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.3);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Morphis <span>Excellence Partners</span></div>
+  <ul class="nav-links">
+    <li><a href="about-us.html">About</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="maturity-assessments.html" class="active">Assessments</a></li>
+    <li><a href="#">Morphis Academy</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='contact.html'">Contact Us</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div><div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="maturity-assessments.html">Assessments</a><span>/</span><span>TPM</span></div>
+    <div class="page-eyebrow">Maturity Assessment · Asset-Intensive Operations</div>
+    <h1 class="page-title">Total Productive Maintenance (TPM) Maturity Assessment</h1>
+    <p class="page-subtitle">A pillar-by-pillar diagnostic of TPM implementation effectiveness — anchored to OEE benchmarks and built from over 20 years of manufacturing implementation experience.</p>
+    <div class="ip-hero-badge"><div class="ip-hero-badge-dot"></div><div class="ip-hero-badge-text">Morphis Proprietary Framework · v2.0</div></div>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<section class="assess-intro">
+  <div class="assess-intro-inner">
+    <div class="assess-body">
+      <div class="section-label">About This Assessment</div>
+      <h2 class="assess-headline">You know your OEE. This assessment tells you exactly why it is where it is — and what to fix first.</h2>
+      <p>The TPM Maturity Assessment evaluates how deeply Total Productive Maintenance is embedded across your operation — not whether TPM activities are underway, but whether they are systematic, sustained, and delivering measurable results in equipment reliability, quality, safety and workforce capability.</p>
+        <p>World-class OEE is typically 85% or above. Most organisations operate at 60–70%. Each percentage point of OEE improvement represents significant recovered capacity and avoided cost. The question is not whether the gap exists — it is which specific pillar weaknesses are driving it, and in what order to address them.</p>
+        <p>Built around the proven 8-pillar TPM framework developed by the Japan Institute of Plant Maintenance, extended with Morphis's two decades of implementation experience across manufacturing and process industries, this assessment goes beyond activity tracking to diagnose whether each pillar is genuinely mature — or just present on paper.</p>
+        <p><strong>Every maturity level in this assessment is anchored to an OEE range</strong>, making findings immediately relevant to the organisation's most critical performance metric. The output is a pillar-by-pillar gap map, an OEE benchmark comparison, and a sequenced improvement roadmap.</p>
+    </div>
+    <div>
+      <div class="assess-at-glance">
+        <div class="at-glance-title">At a Glance</div>
+        <div class="at-glance-item"><div class="at-glance-label">Structure</div><div class="at-glance-value">Foundation + 8 Pillars · 72 Questions · 288 maximum points</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Scoring</div><div class="at-glance-value">0–100 overall · 5 maturity levels · OEE-anchored per level</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Self-assessment</div><div class="at-glance-value">20–25 minutes</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Consultant-led</div><div class="at-glance-value">2–3 weeks including on-site observation</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Target audience</div><div class="at-glance-value">Plant managers, maintenance managers, operations directors, COO</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Industry scope</div><div class="at-glance-value">Manufacturing, process industries, asset-intensive operations</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Output</div><div class="at-glance-value">Pillar profile + OEE benchmark + sequenced improvement roadmap</div></div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="answers-section">
+  <div class="answers-inner">
+    <div class="section-label" style="color:var(--accent-light);">What This Assessment Answers</div>
+    <h2 class="answers-headline">Seven questions that every plant manager should be able to answer — but most cannot.</h2>
+    <div class="answers-grid">
+      <div class="answer-item"><div class="answer-verb">Diagnose</div><p class="answer-text">Provide a pillar-by-pillar diagnosis of TPM maturity — what is working, what is not, and how the organisation compares to world-class benchmarks.</p></div>
+<div class="answer-item"><div class="answer-verb">Locate</div><p class="answer-text">Identify precisely which pillar gaps are driving the greatest losses in OEE, quality, safety and cost — the specific weaknesses to address first for maximum impact.</p></div>
+<div class="answer-item"><div class="answer-verb">Sequence</div><p class="answer-text">Determine the right order to address pillar gaps. Some pillars are prerequisites for others; attacking them in the wrong order wastes effort and creates frustration.</p></div>
+<div class="answer-item"><div class="answer-verb">Benchmark</div><p class="answer-text">Compare OEE performance and pillar maturity against industry benchmarks and world-class standards — contextualising performance and anchoring target-setting.</p></div>
+<div class="answer-item"><div class="answer-verb">Justify</div><p class="answer-text">Build the business case for TPM investment by quantifying the cost of current maturity gaps and the ROI potential of closing them.</p></div>
+<div class="answer-item"><div class="answer-verb">Track</div><p class="answer-text">Enable periodic re-assessment to track TPM programme progress over time and validate that investments are delivering genuine maturity improvement.</p></div>
+<div class="answer-item"><div class="answer-verb">Engage</div><p class="answer-text">Create shared, evidence-based understanding across leadership, maintenance and operations — building collective ownership of the improvement agenda.</p></div>
+
+    </div>
+  </div>
+</section>
+
+<section class="themes-section">
+  <div class="themes-inner">
+    <div class="section-label">Assessment Structure</div>
+    <h2 class="themes-headline">Foundation plus eight pillars. One coherent diagnosis.</h2>
+    <p class="themes-note">The pillar structure and their purpose are disclosed — the specific assessment dimensions and scoring anchors within each pillar are part of the Morphis proprietary framework. This ensures assessment results reflect genuine operational reality.</p>
+    <div class="themes-grid">
+      <div class="theme-card">
+        <div class="theme-num">Foundation</div>
+        <div class="theme-weight">12% weighting</div>
+        <div class="theme-name">TPM Culture &amp; Implementation</div>
+        <p class="theme-why">No pillar can succeed without leadership commitment and cultural readiness. The Foundation assesses the soil in which TPM grows — the management commitment, structured approach, and organisational conditions that determine whether everything else can succeed.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">P1</div>
+        <div class="theme-weight">15% weighting</div>
+        <div class="theme-name">Autonomous Maintenance</div>
+        <p class="theme-why">Operators taking ownership of basic equipment care — freeing maintenance for higher-value work. The 'my machine, my responsibility' pillar. Addresses the root cause of most equipment deterioration and is the highest-weighted pillar for good reason.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">P2</div>
+        <div class="theme-weight">15% weighting</div>
+        <div class="theme-name">Planned Maintenance</div>
+        <p class="theme-why">Shifting from reactive to preventive and predictive maintenance — zero unplanned downtime as the target. Addresses the most expensive and least reliable approach to equipment management: fixing it when it breaks.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">P3</div>
+        <div class="theme-weight">12% weighting</div>
+        <div class="theme-name">Quality Maintenance</div>
+        <p class="theme-why">Zero defects through equipment that consistently maintains product quality. Diagnoses the systematic link between equipment precision and product quality — the root cause of quality variation that is most often misattributed elsewhere.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">P4</div>
+        <div class="theme-weight">12% weighting</div>
+        <div class="theme-name">Focused Improvement</div>
+        <p class="theme-why">Systematic elimination of losses through structured small-group improvement activities. Addresses the chronic losses that organisations accept as 'normal' — the hidden factory of waste that represents significant untapped throughput and cost.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">P5</div>
+        <div class="theme-weight">11% weighting</div>
+        <div class="theme-name">Early Equipment Management</div>
+        <p class="theme-why">Designing and commissioning new equipment for optimal reliability from day one. The decisions made when specifying new equipment determine 70–80% of its total lifecycle costs. This pillar is where TPM prevents problems that are extraordinarily expensive to fix later.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">P6</div>
+        <div class="theme-weight">11% weighting</div>
+        <div class="theme-name">Training &amp; Education</div>
+        <p class="theme-why">Developing the workforce capability that makes every other pillar work. TPM requires operators who can detect abnormalities before they cause failures, and maintenance technicians with multi-craft capability.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">P7</div>
+        <div class="theme-weight">8% weighting</div>
+        <div class="theme-name">Safety, Health &amp; Environment</div>
+        <p class="theme-why">Zero accidents through systematic safety management embedded in daily operations. Safety maturity and equipment reliability are deeply connected — this pillar assesses whether that connection is managed explicitly.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">P8</div>
+        <div class="theme-weight">4% weighting</div>
+        <div class="theme-name">Administrative &amp; Office TPM</div>
+        <p class="theme-why">Extending TPM principles beyond the production floor to administrative and support functions. Measures whether the improvement culture is confined to operations or genuinely organisation-wide.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="stakeholder-section">
+  <div class="stakeholder-inner">
+    <div class="section-label">Who This Is For</div>
+    <h2 class="stakeholder-headline">The value this assessment delivers — by role.</h2>
+    <div class="stakeholder-grid">
+      <div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">Plant / Site Manager</div></div>
+        <div class="stakeholder-value">Full picture of site TPM maturity; evidence-based improvement priorities; foundation for the annual TPM planning cycle; justification for maintenance investment with quantified ROI.</div>
+      </div>
+<div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">Maintenance Manager</div></div>
+        <div class="stakeholder-value">Objective diagnosis of maintenance system maturity; PM/PdM gap analysis; CMMS effectiveness assessment; spare parts optimisation priorities.</div>
+      </div>
+<div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">Operations Manager</div></div>
+        <div class="stakeholder-value">Operator capability assessment; autonomous maintenance readiness; cross-functional collaboration gaps; OEE improvement roadmap.</div>
+      </div>
+<div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">Plant Director / COO</div></div>
+        <div class="stakeholder-value">Strategic view of TPM as competitive capability; OEE benchmark vs industry; investment case for the TPM programme; multi-site comparison framework.</div>
+      </div>
+<div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">HSE Manager</div></div>
+        <div class="stakeholder-value">Safety culture maturity diagnosis; near-miss reporting gaps; ergonomics programme assessment; environmental management system maturity.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="ip-section">
+  <div class="ip-inner">
+    <div>
+      <div class="section-label" style="color:var(--accent-light);">Why This Assessment Is Different</div>
+      <h2 class="ip-headline">20+ years of TPM implementation experience — distilled into a single diagnostic.</h2>
+      <p class="ip-body">The Morphis TPM Maturity Assessment is differentiated from generic operational assessments by its pillar-specific diagnosis — producing not a single maturity score but a pillar-by-pillar profile that identifies exactly where to focus. Every maturity level is anchored to an OEE range based on industry data, making findings immediately relevant. And unlike vendor assessments, it is entirely independent — focused on maturity, not on guiding a technology purchase.</p>
+    </div>
+    <div class="ip-proof">
+      <div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">Pillar-specific: each of the 8 pillars diagnosed independently — not a single aggregate score</div></div>
+<div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">OEE-anchored: every maturity level benchmarked against OEE industry data</div></div>
+<div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">20+ years of implementation experience across manufacturing and process industries</div></div>
+<div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">Technology-agnostic: independent of any CMMS, EAM, or predictive maintenance vendor</div></div>
+
+    </div>
+  </div>
+</section>
+
+<div class="assess-nav">
+  <div class="assess-nav-inner">
+    <a href="assessment-opex-ci.html" class="assess-nav-link">
+      <div class="assess-nav-label">← Previous Assessment</div>
+      <div class="assess-nav-name">OpEx &amp; CI Maturity Assessment</div>
+    </a>
+    <a href="assessment-dms.html" class="assess-nav-link" style="text-align:right;">
+      <div class="assess-nav-label">Next Assessment →</div>
+      <div class="assess-nav-name">Daily Management System (DMS) Maturity Assessment</div>
+    </a>
+  </div>
+</div>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-headline">Ready to see where you actually stand?</h2>
+    <p class="cta-sub">Start with a conversation. We will explain what the assessment involves, what the output looks like, and whether a self-assessment or consultant-led diagnostic is right for your situation.</p>
+    <a href="contact.html" class="btn-primary">Request an Assessment</a>
+    <a href="maturity-assessments.html" class="btn-secondary">← Back to all assessments</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Morphis Excellence Partners Ltd</div>
+  <div class="footer-copy">Europe &amp; Middle East · morphisexcellence.com</div>
+</footer>
+</body>
+</html>

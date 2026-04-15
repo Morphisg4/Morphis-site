@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operational Excellence — Programme Design & Implementation – Morphis Excellence Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0D1F3C;--navy-mid:#1A3460;--accent:#1E6BAC;--accent-light:#4A9DD4;--steel:#C8D6E5;--off-white:#F7F5F0;--warm-white:#FDFCFA;--text-muted:#6B7A8D;--gold:#B8935A;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--navy);overflow-x:hidden;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,31,60,0.96);backdrop-filter:blur(8px);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid rgba(200,214,229,0.15);}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;letter-spacing:0.02em;}
+  .nav-logo span{color:var(--accent-light);}
+  .nav-links{display:flex;gap:2.5rem;list-style:none;}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover,.nav-links a.active{color:#fff;}
+  .nav-cta{background:var(--accent);color:#fff;border:none;padding:0.55rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;}
+  .nav-cta:hover{background:var(--accent-light);}
+  .page-hero{padding-top:68px;background:var(--navy);min-height:52vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;}
+  .page-hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(30,107,172,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(30,107,172,0.06) 1px,transparent 1px);background-size:60px 60px;}
+  .page-hero-glow{position:absolute;top:-100px;right:-100px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(30,107,172,0.14) 0%,transparent 65%);}
+  .page-hero-inner{position:relative;z-index:2;padding:5rem 8vw 4.5rem;max-width:1100px;margin:0 auto;width:100%;}
+  .breadcrumb{display:flex;align-items:center;gap:10px;font-size:0.78rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+  .breadcrumb a{color:rgba(255,255,255,0.4);text-decoration:none;}
+  .page-eyebrow{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-light);margin-bottom:1rem;}
+  .page-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.1rem);font-weight:500;color:#fff;line-height:1.18;max-width:760px;margin-bottom:1rem;}
+  .page-subtitle{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.8;max-width:640px;}
+  .gold-bar{height:4px;background:linear-gradient(90deg,var(--gold) 0%,var(--accent-light) 100%);}
+  .section-label{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+  /* INTRO GRID */
+  .svc-intro{padding:5.5rem 8vw;}
+  .svc-intro-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:3fr 2fr;gap:5rem;align-items:start;}
+  .svc-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:1.5rem;}
+  .svc-body p{font-size:0.97rem;font-weight:300;color:var(--text-muted);line-height:1.85;margin-bottom:1.2rem;}
+  .svc-body p strong{font-weight:500;color:var(--navy);}
+  .svc-sidebar{}
+  .sidebar-block{background:var(--off-white);border:1px solid #D8D0C4;padding:2rem;margin-bottom:1.5px;}
+  .sidebar-title{font-size:0.78rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);margin-bottom:1.2rem;padding-bottom:0.7rem;border-bottom:1px solid #D8D0C4;}
+  .sidebar-item{display:flex;gap:0.8rem;align-items:start;margin-bottom:0.9rem;}
+  .sidebar-marker{color:var(--accent);flex-shrink:0;font-size:0.9rem;margin-top:0.1rem;}
+  .sidebar-text{font-size:0.88rem;font-weight:300;color:var(--text-muted);line-height:1.6;}
+  .ip-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(184,147,90,0.1);border:1px solid rgba(184,147,90,0.3);padding:0.4rem 1rem;margin-top:1rem;}
+  .ip-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  .ip-badge-text{font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);}
+  /* APPROACH STEPS */
+  .approach-section{padding:5rem 8vw;background:var(--off-white);border-top:1px solid #D8D0C4;}
+  .approach-inner{max-width:1100px;margin:0 auto;}
+  .approach-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:3rem;}
+  .approach-steps{display:flex;flex-direction:column;gap:0;}
+  .approach-step{display:grid;grid-template-columns:80px 1fr 1.2fr;gap:2rem;padding:2.5rem 0;border-top:1px solid #D8D0C4;align-items:start;}
+  .approach-step:last-child{border-bottom:1px solid #D8D0C4;}
+  .step-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:400;color:var(--steel);line-height:1;}
+  .step-title{font-size:1rem;font-weight:500;color:var(--navy);line-height:1.35;padding-top:0.3rem;}
+  .step-text{font-size:0.9rem;font-weight:300;color:var(--text-muted);line-height:1.75;padding-top:0.3rem;}
+  /* OUTCOMES */
+  .outcomes-section{padding:5rem 8vw;background:var(--navy);}
+  .outcomes-inner{max-width:1100px;margin:0 auto;}
+  .outcomes-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:#fff;line-height:1.3;margin-bottom:3rem;}
+  .outcomes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(200,214,229,0.1);}
+  .outcome-card{background:rgba(255,255,255,0.03);padding:2.5rem 2rem;border-left:2px solid transparent;transition:border-color 0.3s,background 0.3s;}
+  .outcome-card:hover{border-left-color:var(--gold);background:rgba(255,255,255,0.07);}
+  .outcome-value{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:500;color:var(--accent-light);line-height:1;margin-bottom:0.5rem;}
+  .outcome-label{font-size:0.85rem;font-weight:400;color:#fff;margin-bottom:0.5rem;line-height:1.4;}
+  .outcome-context{font-size:0.82rem;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.6;font-style:italic;}
+  /* WHO THIS IS FOR */
+  .who-section{padding:5rem 8vw;background:var(--warm-white);}
+  .who-inner{max-width:1100px;margin:0 auto;}
+  .who-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:3rem;}
+  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#D8D0C4;}
+  .who-card{background:var(--warm-white);padding:2rem 1.8rem;}
+  .who-role{font-size:0.92rem;font-weight:500;color:var(--navy);margin-bottom:0.7rem;line-height:1.3;}
+  .who-signal{font-size:0.85rem;font-weight:300;color:var(--text-muted);line-height:1.7;}
+  /* SERVICE NAV */
+  .svc-nav{padding:2.5rem 8vw;background:var(--off-white);border-top:1px solid #D8D0C4;}
+  .svc-nav-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+  .svc-nav-label{font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem;}
+  .svc-nav-name{font-size:0.95rem;font-weight:500;color:var(--navy);}
+  .svc-nav-link{text-decoration:none;}
+  .svc-nav-link:hover .svc-nav-name{color:var(--accent);}
+  /* CTA */
+  .cta-section{background:var(--navy-mid);padding:6rem 8vw;text-align:center;position:relative;overflow:hidden;}
+  .cta-section::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:80px 80px;}
+  .cta-inner{position:relative;z-index:2;max-width:620px;margin:0 auto;}
+  .cta-headline{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:500;color:#fff;line-height:1.25;margin-bottom:1.2rem;}
+  .cta-sub{font-size:0.97rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:2.5rem;}
+  .btn-primary{background:var(--accent);color:#fff;padding:0.9rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block;}
+  .btn-primary:hover{background:var(--accent-light);}
+  .btn-secondary{display:inline-block;margin-left:1.5rem;color:rgba(255,255,255,0.6);font-size:0.88rem;text-decoration:none;transition:color 0.2s;}
+  .btn-secondary:hover{color:#fff;}
+  footer{background:var(--navy);padding:2.5rem 8vw;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(200,214,229,0.1);}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:0.95rem;color:rgba(255,255,255,0.5);}
+  .footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.3);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Morphis <span>Excellence Partners</span></div>
+  <ul class="nav-links">
+    <li><a href="about-us.html">About</a></li>
+    <li><a href="consulting.html" class="active">Consulting</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="maturity-assessments.html">Assessments</a></li>
+    <li><a href="#">Morphis Academy</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='contact.html'">Contact Us</button>
+</nav>
+<section class="page-hero">
+  <div class="page-hero-bg"></div><div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="consulting.html">Consulting</a><span>/</span><span>Operational Excellence</span></div>
+    <div class="page-eyebrow">Consulting · Core Practice</div>
+    <h1 class="page-title">Operational Excellence — Programme Design &amp; Implementation</h1>
+    <p class="page-subtitle">Building the system, the culture and the capability that make continuous improvement self-sustaining — not dependent on the next initiative.</p>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<section class="svc-intro">
+  <div class="svc-intro-inner">
+    <div class="svc-body">
+      <div class="section-label">About This Service</div>
+      <h2 class="svc-headline">An OpEx programme that works is not a collection of tools. It is a management system that runs every day.</h2>
+      <p>Most organisations that come to us have already tried to improve. They have run Lean workshops, sent teams on Six Sigma training, launched improvement projects, and invested in consultants. Some of those efforts produced results. Most produced activity. The difference is almost always the same: the absence of a coherent operational excellence system that connects tools, people, governance and daily management into something that actually works on a Tuesday morning.</p>
+    <p>We design and deploy OpEx programmes from the ground up — or diagnose and reset programmes that have stalled. In both cases, we start where the work actually happens: understanding the operating environment, the leadership commitment, the existing capabilities, and the specific improvement opportunities the organisation is sitting on.</p>
+    <p><strong>Our approach is deliberately structured in two phases:</strong> Design — where we establish the strategic fit, architecture and governance of the programme — and Deploy, where we build capability, launch projects, and progressively transfer ownership to internal teams. We do not declare success when the programme launches. We declare success when it no longer needs us.</p>
+    <p>We bring Lean, Six Sigma, agile and hoshin principles to bear where they are appropriate — not as a template, but as a toolkit applied with judgement to the specific situation. We are accredited with both IASSC and the International Lean Six Sigma Institute, and certified as Organisational Excellence Assessors through EFQM.</p>
+    </div>
+    <div class="svc-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-title">What This Delivers</div>
+        <div class="sidebar-item"><div class="sidebar-marker">→</div><div class="sidebar-text">A functioning improvement system with governance, KPIs and clear ownership</div></div>
+<div class="sidebar-item"><div class="sidebar-marker">→</div><div class="sidebar-text">Measurable productivity and quality gains — tracked from baseline</div></div>
+<div class="sidebar-item"><div class="sidebar-marker">→</div><div class="sidebar-text">Trained internal capability: project leaders, coaches, sponsors</div></div>
+<div class="sidebar-item"><div class="sidebar-marker">→</div><div class="sidebar-text">Cultural shift from firefighting to proactive improvement</div></div>
+<div class="sidebar-item"><div class="sidebar-marker">→</div><div class="sidebar-text">Programme sustainability verified at 12 and 24 months</div></div>
+
+        
+      </div>
+      <div class="sidebar-block" style="margin-top:1.5px;">
+        <div class="sidebar-title">Credentials &amp; Experience</div>
+        <div class="sidebar-item"><div class="sidebar-marker">✓</div><div class="sidebar-text">IASSC Accredited Training Associate &amp; Authorized Exam Administrator</div></div>
+<div class="sidebar-item"><div class="sidebar-marker">✓</div><div class="sidebar-text">Accredited Partner — International Lean Six Sigma Institute</div></div>
+<div class="sidebar-item"><div class="sidebar-marker">✓</div><div class="sidebar-text">EFQM Organisational Excellence Assessor</div></div>
+<div class="sidebar-item"><div class="sidebar-marker">✓</div><div class="sidebar-text">Professional Agile Leadership (Scrum.org)</div></div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="approach-section">
+  <div class="approach-inner">
+    <div class="section-label">Our Approach</div>
+    <h2 class="approach-headline">How we design and deploy an OpEx programme.</h2>
+    <div class="approach-steps">
+      <div class="approach-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Strategic Fit &amp; Programme Architecture</div>
+      <p class="step-text">Establish programme mission and objectives. Define strategic fit to the organisation — ensuring the programme is anchored in business priorities, not improvement theory. Assess and prioritise the business functions where the greatest improvement opportunity exists.</p>
+    </div>
+<div class="approach-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Programme Design &amp; Governance</div>
+      <p class="step-text">Define staffing needs. Establish programme dashboard and KPIs. Build a flexible but robust governance model — meeting cadence, escalation paths, sponsorship structure, and decision rights. Design the programme so it can be owned, not just observed.</p>
+    </div>
+<div class="approach-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Capability Building &amp; Training</div>
+      <p class="step-text">Deliver targeted training to managers, team leaders and employees. Not generic classroom training — contextualised to the specific improvement activities being launched. Build the skills needed for the work at hand, in the sequence the work demands.</p>
+    </div>
+<div class="approach-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Project Launch &amp; On-the-job Coaching</div>
+      <p class="step-text">Launch process improvement projects with on-the-job coaching and support. Principals remain close to the work — on site, in reviews, in problem-solving sessions. Coaching happens in the moment, not in the debrief.</p>
+    </div>
+<div class="approach-step">
+      <div class="step-num">05</div>
+      <div class="step-title">Capability Transfer &amp; Phase-out</div>
+      <p class="step-text">Develop internal resources to achieve autonomy in project execution. Progressively phase out external support as internal capability matures. Define the exit criteria clearly from the start — so there is no ambiguity about what success looks like.</p>
+    </div>
+<div class="approach-step">
+      <div class="step-num">06</div>
+      <div class="step-title">Sustainability &amp; Follow-up</div>
+      <p class="step-text">Ensure proper follow-up of programme deliverables. Verify that gains are holding. Provide effective sponsorship support and problem-solving as the organisation encounters the second-order challenges that come after initial results are achieved.</p>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="outcomes-section">
+  <div class="outcomes-inner">
+    <div class="section-label" style="color:var(--accent-light);">Results &amp; Evidence</div>
+    <h2 class="outcomes-headline">Numbers from the field.</h2>
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+      <div class="outcome-value">-50%</div>
+      <div class="outcome-label">End-to-end cycle time reduction</div>
+      <div class="outcome-context">Achieved in operational transformation programmes led by Morphis principals</div>
+    </div>
+<div class="outcome-card">
+      <div class="outcome-value">+20%</div>
+      <div class="outcome-label">Productivity improvement</div>
+      <div class="outcome-context">Sustained at 12 months post-programme across multiple client organisations</div>
+    </div>
+<div class="outcome-card">
+      <div class="outcome-value">+30pts</div>
+      <div class="outcome-label">Proximity management score</div>
+      <div class="outcome-context">Improvement in leader standard work and frontline management effectiveness</div>
+    </div>
+<div class="outcome-card">
+      <div class="outcome-value">90%</div>
+      <div class="outcome-label">Positive employee feedback</div>
+      <div class="outcome-context">On transformation programmes — because we manage the people side alongside the process side</div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="who-section">
+  <div class="who-inner">
+    <div class="section-label">Who This Is For</div>
+    <h2 class="who-headline">This service is right for you if...</h2>
+    <div class="who-grid">
+      <div class="who-card">
+      <div class="who-role">CEO / Managing Director</div>
+      <p class="who-signal">Seeking a step-change in operational performance — or a reset of a programme that has not delivered at the scale or pace expected.</p>
+    </div>
+<div class="who-card">
+      <div class="who-role">COO / Operations Director</div>
+      <p class="who-signal">Responsible for sustained performance improvement and needing a structured approach that goes beyond individual projects.</p>
+    </div>
+<div class="who-card">
+      <div class="who-role">Head of CI / OpEx Director</div>
+      <p class="who-signal">Building or rebuilding an improvement capability — and wanting senior partner expertise alongside internal effort.</p>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="svc-nav">
+  <div class="svc-nav-inner">
+    <div></div>
+    <a href="consulting-change.html" class="svc-nav-link" style="text-align:right;">
+      <div class="svc-nav-label">Next Service →</div>
+      <div class="svc-nav-name">Change Management</div>
+    </a>
+  </div>
+</div>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-headline">Ready to talk through your situation?</h2>
+    <p class="cta-sub">No pitch. No proposal before a proper conversation. Tell us what you are dealing with — we will tell you honestly whether and how we can help.</p>
+    <a href="contact.html" class="btn-primary">Speak to a Principal</a>
+    <a href="consulting.html" class="btn-secondary">← Back to all services</a>
+  </div>
+</section>
+<footer>
+  <div class="nav-logo" style="font-family:'Playfair Display',serif;font-size:0.95rem;color:rgba(255,255,255,0.5);">Morphis Excellence Partners Ltd</div>
+  <div style="font-size:0.78rem;color:rgba(255,255,255,0.3);">Europe &amp; Middle East · morphisexcellence.com</div>
+</footer>
+</body>
+</html>

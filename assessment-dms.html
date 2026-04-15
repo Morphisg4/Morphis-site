@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Management System (DMS) Maturity Assessment – Morphis Excellence Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {--navy:#0D1F3C;--navy-mid:#1A3460;--accent:#1E6BAC;--accent-light:#4A9DD4;--steel:#C8D6E5;--off-white:#F7F5F0;--warm-white:#FDFCFA;--text-muted:#6B7A8D;--gold:#B8935A;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--navy);overflow-x:hidden;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,31,60,0.96);backdrop-filter:blur(8px);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid rgba(200,214,229,0.15);}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;letter-spacing:0.02em;}
+  .nav-logo span{color:var(--accent-light);}
+  .nav-links{display:flex;gap:2.5rem;list-style:none;}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover,.nav-links a.active{color:#fff;}
+  .nav-cta{background:var(--accent);color:#fff;border:none;padding:0.55rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;}
+  .nav-cta:hover{background:var(--accent-light);}
+  .page-hero{padding-top:68px;background:var(--navy);min-height:52vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;}
+  .page-hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(30,107,172,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(30,107,172,0.06) 1px,transparent 1px);background-size:60px 60px;}
+  .page-hero-glow{position:absolute;top:-100px;right:-100px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(30,107,172,0.14) 0%,transparent 65%);}
+  .page-hero-inner{position:relative;z-index:2;padding:5rem 8vw 4.5rem;max-width:1100px;margin:0 auto;width:100%;}
+  .breadcrumb{display:flex;align-items:center;gap:10px;font-size:0.78rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+  .breadcrumb a{color:rgba(255,255,255,0.4);text-decoration:none;}
+  .page-eyebrow{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-light);margin-bottom:1rem;}
+  .page-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:500;color:#fff;line-height:1.18;max-width:760px;margin-bottom:1rem;}
+  .page-subtitle{font-size:1rem;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;max-width:620px;margin-bottom:2rem;}
+  .ip-hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(184,147,90,0.15);border:1px solid rgba(184,147,90,0.4);padding:0.45rem 1.2rem;}
+  .ip-hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  .ip-hero-badge-text{font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);}
+  .gold-bar{height:4px;background:linear-gradient(90deg,var(--gold) 0%,var(--accent-light) 100%);}
+  .section-label{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+  .assess-intro{padding:5.5rem 8vw;}
+  .assess-intro-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:3fr 2fr;gap:5rem;align-items:start;}
+  .assess-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:1.5rem;}
+  .assess-body p{font-size:0.97rem;font-weight:300;color:var(--text-muted);line-height:1.85;margin-bottom:1.2rem;}
+  .assess-body p strong{font-weight:500;color:var(--navy);}
+  .assess-at-glance{background:var(--off-white);border:1px solid #D8D0C4;padding:2rem;}
+  .at-glance-title{font-size:0.78rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);margin-bottom:1.5rem;padding-bottom:0.8rem;border-bottom:1px solid #D8D0C4;}
+  .at-glance-item{display:flex;gap:1rem;margin-bottom:1.2rem;align-items:start;}
+  .at-glance-label{font-size:0.78rem;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;min-width:100px;padding-top:0.1rem;}
+  .at-glance-value{font-size:0.88rem;font-weight:400;color:var(--navy);line-height:1.5;}
+  .answers-section{padding:5rem 8vw;background:var(--navy);}
+  .answers-inner{max-width:1100px;margin:0 auto;}
+  .answers-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:#fff;line-height:1.3;margin-bottom:3rem;max-width:640px;}
+  .answers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(200,214,229,0.1);}
+  .answer-item{background:rgba(255,255,255,0.03);padding:2rem 1.8rem;border-bottom:2px solid transparent;transition:background 0.3s,border-color 0.3s;}
+  .answer-item:hover{background:rgba(255,255,255,0.08);border-bottom-color:var(--accent-light);}
+  .answer-verb{font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-light);margin-bottom:0.7rem;}
+  .answer-text{font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.7;}
+  .themes-section{padding:5.5rem 8vw;background:var(--off-white);}
+  .themes-inner{max-width:1100px;margin:0 auto;}
+  .themes-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:0.5rem;}
+  .themes-note{font-size:0.88rem;font-weight:300;color:var(--text-muted);line-height:1.7;max-width:700px;margin-top:0.8rem;margin-bottom:3rem;font-style:italic;}
+  .themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#D8D0C4;}
+  .theme-card{background:var(--warm-white);padding:2.2rem 2rem;}
+  .theme-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:400;color:var(--steel);line-height:1;margin-bottom:0.8rem;}
+  .theme-name{font-size:0.95rem;font-weight:500;color:var(--navy);margin-bottom:0.6rem;line-height:1.3;}
+  .theme-why{font-size:0.85rem;font-weight:300;color:var(--text-muted);line-height:1.7;}
+  .theme-weight{display:inline-block;font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);background:rgba(30,107,172,0.08);padding:0.2rem 0.7rem;margin-bottom:0.7rem;}
+  .stakeholder-section{padding:5rem 8vw;background:var(--warm-white);}
+  .stakeholder-inner{max-width:1100px;margin:0 auto;}
+  .stakeholder-headline{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:3rem;}
+  .stakeholder-grid{display:flex;flex-direction:column;gap:1px;background:#D8D0C4;}
+  .stakeholder-row{background:var(--warm-white);display:grid;grid-template-columns:200px 1fr;gap:0;}
+  .stakeholder-role{padding:1.5rem 2rem;background:var(--off-white);display:flex;align-items:center;border-right:1px solid #D8D0C4;}
+  .role-text{font-size:0.88rem;font-weight:500;color:var(--navy);line-height:1.35;}
+  .stakeholder-value{padding:1.5rem 2rem;font-size:0.9rem;font-weight:300;color:var(--text-muted);line-height:1.7;}
+  .ip-section{padding:4rem 8vw;background:var(--navy-mid);}
+  .ip-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+  .ip-headline{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.2vw,1.9rem);font-weight:500;color:#fff;line-height:1.35;margin-bottom:1rem;}
+  .ip-body{font-size:0.92rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.8;}
+  .ip-proof{display:flex;flex-direction:column;gap:1rem;}
+  .ip-proof-item{display:flex;gap:1rem;align-items:start;padding:1.2rem 1.5rem;border:1px solid rgba(200,214,229,0.15);}
+  .ip-proof-marker{color:var(--accent-light);font-size:1rem;flex-shrink:0;margin-top:0.1rem;}
+  .ip-proof-text{font-size:0.88rem;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.6;}
+  .assess-nav{padding:2.5rem 8vw;background:var(--off-white);border-top:1px solid #D8D0C4;}
+  .assess-nav-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+  .assess-nav-label{font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem;}
+  .assess-nav-name{font-size:0.95rem;font-weight:500;color:var(--navy);}
+  .assess-nav-link{text-decoration:none;}
+  .assess-nav-link:hover .assess-nav-name{color:var(--accent);}
+  .cta-section{background:var(--navy);padding:6rem 8vw;text-align:center;position:relative;overflow:hidden;}
+  .cta-section::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:80px 80px;}
+  .cta-inner{position:relative;z-index:2;max-width:640px;margin:0 auto;}
+  .cta-headline{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:500;color:#fff;line-height:1.25;margin-bottom:1.2rem;}
+  .cta-sub{font-size:0.97rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:2.5rem;}
+  .btn-primary{background:var(--accent);color:#fff;padding:0.9rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block;}
+  .btn-primary:hover{background:var(--accent-light);}
+  .btn-secondary{display:inline-block;margin-left:1.5rem;color:rgba(255,255,255,0.6);font-size:0.88rem;text-decoration:none;transition:color 0.2s;}
+  .btn-secondary:hover{color:#fff;}
+  footer{background:var(--navy);padding:2.5rem 8vw;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(200,214,229,0.1);}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:0.95rem;color:rgba(255,255,255,0.5);}
+  .footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.3);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Morphis <span>Excellence Partners</span></div>
+  <ul class="nav-links">
+    <li><a href="about-us.html">About</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="maturity-assessments.html" class="active">Assessments</a></li>
+    <li><a href="#">Morphis Academy</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='contact.html'">Contact Us</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div><div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="maturity-assessments.html">Assessments</a><span>/</span><span>Daily Management System</span></div>
+    <div class="page-eyebrow">Maturity Assessment · Management Operating System</div>
+    <h1 class="page-title">Daily Management System (DMS) Maturity Assessment</h1>
+    <p class="page-subtitle">The assessment that answers the question most improvement programmes cannot: 'We have the tools — so why aren't we improving?'</p>
+    <div class="ip-hero-badge"><div class="ip-hero-badge-dot"></div><div class="ip-hero-badge-text">Morphis Proprietary Framework · v1.0</div></div>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<section class="assess-intro">
+  <div class="assess-intro-inner">
+    <div class="assess-body">
+      <div class="section-label">About This Assessment</div>
+      <h2 class="assess-headline">Your improvement tools are only as effective as the management system running them every day.</h2>
+      <p>The Daily Management System (DMS) Maturity Assessment is Morphis Consulting's diagnostic tool for the management operating system that determines whether operational excellence tools and improvement programmes actually function on a day-to-day basis.</p>
+        <p>Most organisations invest significantly in operational excellence tools — Lean training, TPM implementation, KPI frameworks, CI programmes. Few invest equally in the management system that determines whether those tools are used every day. The result is a pattern most leaders recognise: strong launch, initial results, gradual drift, eventual abandonment, and a new initiative to replace the last one.</p>
+        <p><strong>The DMS is the operating system that prevents this cycle.</strong> It is the difference between a site where improvement is driven by a few committed champions and one where improvement is simply how the whole organisation works. When the DMS is mature, problems are identified and resolved at source, performance deviations trigger structured responses within hours not weeks, and improvement actions are completed because accountability is embedded in the management rhythm — not dependent on individual follow-up.</p>
+        <p>This assessment makes the maturity of that management system explicit, actionable, and measurable — for the first time, in most cases.</p>
+    </div>
+    <div>
+      <div class="assess-at-glance">
+        <div class="at-glance-title">At a Glance</div>
+        <div class="at-glance-item"><div class="at-glance-label">Structure</div><div class="at-glance-value">7 Themes · 21 Subcategories · 55–69 Questions</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Scoring</div><div class="at-glance-value">0–100 overall · 5 maturity levels per theme</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Self-assessment</div><div class="at-glance-value">20–25 minutes</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Consultant-led</div><div class="at-glance-value">2–3 weeks including on-site observation of management routines</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Target audience</div><div class="at-glance-value">Operations managers, site directors, CI leaders, management teams</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Industry scope</div><div class="at-glance-value">Manufacturing, logistics, services — any performance-managed operation</div></div>
+<div class="at-glance-item"><div class="at-glance-label">Output</div><div class="at-glance-value">DMS maturity profile + management system gap map + improvement roadmap</div></div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="answers-section">
+  <div class="answers-inner">
+    <div class="section-label" style="color:var(--accent-light);">What This Assessment Answers</div>
+    <h2 class="answers-headline">Seven questions that reveal whether your management system is working — or just appearing to.</h2>
+    <div class="answers-grid">
+      <div class="answer-item"><div class="answer-verb">Explain</div><p class="answer-text">Diagnose why improvement programmes are not sustaining — providing the management system explanation for results that technical assessments alone cannot account for.</p></div>
+<div class="answer-item"><div class="answer-verb">Diagnose</div><p class="answer-text">Identify exactly which elements of the daily management system are missing, weak or disconnected — at which tiers and in which locations.</p></div>
+<div class="answer-item"><div class="answer-verb">Design</div><p class="answer-text">Provide the blueprint for building or redesigning a DMS — the architecture of tiers, meeting formats, visual systems, escalation rules and leader routines.</p></div>
+<div class="answer-item"><div class="answer-verb">Connect</div><p class="answer-text">Establish the link between strategic intent and daily operational behaviour — closing the gap between what leadership decides and what actually happens on the floor.</p></div>
+<div class="answer-item"><div class="answer-verb">Develop</div><p class="answer-text">Identify leadership development priorities — specifically the coaching, gemba and structured problem-solving behaviours that DMS requires of leaders at every tier.</p></div>
+<div class="answer-item"><div class="answer-verb">Track</div><p class="answer-text">Enable periodic re-assessment to measure DMS maturity improvement over time and validate that management system investment is delivering more consistent performance.</p></div>
+<div class="answer-item"><div class="answer-verb">Sustain</div><p class="answer-text">Provide the organisational justification for investing in management system infrastructure — demonstrating that tools without a management operating system do not deliver sustained improvement.</p></div>
+
+    </div>
+  </div>
+</section>
+
+<section class="themes-section">
+  <div class="themes-inner">
+    <div class="section-label">Assessment Structure</div>
+    <h2 class="themes-headline">Seven themes. The full architecture of a functioning daily management system.</h2>
+    <p class="themes-note">The themes represent the seven core components of a mature daily management system. The specific dimensions and scoring criteria within each theme are proprietary — ensuring that assessments reflect actual management system behaviour, not prepared answers.</p>
+    <div class="themes-grid">
+      <div class="theme-card">
+        <div class="theme-num">T1</div>
+        
+        <div class="theme-name">Tiered Meeting Structure</div>
+        <p class="theme-why">The backbone of daily management. Assesses whether the organisation has a coherent, functioning tiered meeting system — from frontline team meetings to senior operational reviews — and whether each tier is doing what it is designed to do.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">T2</div>
+        
+        <div class="theme-name">Visual Management</div>
+        <p class="theme-why">The information layer. Evaluates whether performance data is visible, current, and in a format that drives action at the point where the work happens — rather than buried in reports that arrive too late.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">T3</div>
+        
+        <div class="theme-name">Performance Measurement &amp; KPI Cascade</div>
+        <p class="theme-why">The measurement system. Assesses whether KPIs cascade meaningfully from strategic objectives to frontline operations — and whether each level of the organisation is measuring what it can actually influence.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">T4</div>
+        
+        <div class="theme-name">Problem Solving &amp; PDCA Discipline</div>
+        <p class="theme-why">The improvement engine. Evaluates whether the organisation has a consistent, structured approach to problem solving — and whether problems are resolved at root cause or managed superficially and repeatedly.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">T5</div>
+        
+        <div class="theme-name">Accountability &amp; Action Management</div>
+        <p class="theme-why">The follow-through system. Diagnoses whether commitments made in management meetings are completed — or whether the action list grows faster than it shrinks, becoming so large it is eventually ignored.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">T6</div>
+        
+        <div class="theme-name">Leader Standard Work</div>
+        <p class="theme-why">The leadership discipline layer. Assesses whether leaders at each tier have defined, structured routines — gemba walks, coaching conversations, escalation practices — that reinforce the management system rather than working around it.</p>
+      </div>
+<div class="theme-card">
+        <div class="theme-num">T7</div>
+        
+        <div class="theme-name">Standardisation &amp; Sustainability</div>
+        <p class="theme-why">The hold layer. Evaluates whether standards created by improvement activities are maintained over time — or whether the organisation drifts back to previous performance levels once attention moves on.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="stakeholder-section">
+  <div class="stakeholder-inner">
+    <div class="section-label">Who This Is For</div>
+    <h2 class="stakeholder-headline">The value this assessment delivers — by role.</h2>
+    <div class="stakeholder-grid">
+      <div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">Plant / Site Manager</div></div>
+        <div class="stakeholder-value">Objective diagnosis of whether the management system is actually functioning; identification of the specific breakdowns preventing consistent performance; foundation for site improvement planning.</div>
+      </div>
+<div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">Operations Director / VP</div></div>
+        <div class="stakeholder-value">Cross-site DMS benchmarking; identification of which sites need management system investment versus which can share best practices; evidence base for leadership development priorities.</div>
+      </div>
+<div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">CI / OpEx Leaders</div></div>
+        <div class="stakeholder-value">Root cause diagnosis of why improvement programmes are not sustaining; evidence for the case that management system investment is required alongside tool deployment.</div>
+      </div>
+<div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">HR / Leadership Development</div></div>
+        <div class="stakeholder-value">Specific leadership behaviour gaps identified by tier and location; structured input to coaching and development programme design.</div>
+      </div>
+<div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">CEO / Executive</div></div>
+        <div class="stakeholder-value">The management system explanation for performance variability across sites and functions; strategic justification for investing in management system capability rather than further tool deployment.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="ip-section">
+  <div class="ip-inner">
+    <div>
+      <div class="section-label" style="color:var(--accent-light);">Why This Assessment Is Different</div>
+      <h2 class="ip-headline">The assessment built to answer the question no other assessment addresses.</h2>
+      <p class="ip-body">The DMS Maturity Assessment is a Morphis original framework — developed from direct observation of what separates organisations where improvement sustains from those where it fades. It draws on Lean management, hoshin kanri, tiered daily management and leader standard work disciplines — synthesised into a single coherent maturity model. No other assessment in the market directly diagnoses the management operating system as a distinct object of assessment.</p>
+    </div>
+    <div class="ip-proof">
+      <div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">Morphis original: no licensed or adapted framework — built from practitioner observation</div></div>
+<div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">Bridges the gap between tool deployment and sustained results</div></div>
+<div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">On-site observation component: management system behaviour cannot be assessed from questionnaires alone</div></div>
+<div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">Portfolio integration: connects directly to OpEx, KPI, TPM and Change Readiness assessments</div></div>
+
+    </div>
+  </div>
+</section>
+
+<div class="assess-nav">
+  <div class="assess-nav-inner">
+    <a href="assessment-tpm.html" class="assess-nav-link">
+      <div class="assess-nav-label">← Previous Assessment</div>
+      <div class="assess-nav-name">TPM Maturity Assessment</div>
+    </a>
+    <a href="assessment-kpi.html" class="assess-nav-link" style="text-align:right;">
+      <div class="assess-nav-label">Next Assessment →</div>
+      <div class="assess-nav-name">KPI Maturity Assessment</div>
+    </a>
+  </div>
+</div>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-headline">Ready to see where you actually stand?</h2>
+    <p class="cta-sub">Start with a conversation. We will explain what the assessment involves, what the output looks like, and whether a self-assessment or consultant-led diagnostic is right for your situation.</p>
+    <a href="contact.html" class="btn-primary">Request an Assessment</a>
+    <a href="maturity-assessments.html" class="btn-secondary">← Back to all assessments</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Morphis Excellence Partners Ltd</div>
+  <div class="footer-copy">Europe &amp; Middle East · morphisexcellence.com</div>
+</footer>
+</body>
+</html>

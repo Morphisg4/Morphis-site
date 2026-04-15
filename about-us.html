@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – Morphis Excellence Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1F3C;
+    --navy-mid: #1A3460;
+    --accent: #1E6BAC;
+    --accent-light: #4A9DD4;
+    --steel: #C8D6E5;
+    --off-white: #F7F5F0;
+    --warm-white: #FDFCFA;
+    --text-muted: #6B7A8D;
+    --gold: #B8935A;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--warm-white); color:var(--navy); overflow-x:hidden; }
+
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(13,31,60,0.96); backdrop-filter:blur(8px);
+    padding:0 5vw; display:flex; align-items:center;
+    justify-content:space-between; height:68px;
+    border-bottom:1px solid rgba(200,214,229,0.15);
+  }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.1rem; color:#fff; letter-spacing:0.02em; }
+  .nav-logo span { color:var(--accent-light); }
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.85rem; font-weight:400; letter-spacing:0.04em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:#fff; }
+  .nav-cta { background:var(--accent); color:#fff; border:none; padding:0.55rem 1.4rem; font-family:'DM Sans',sans-serif; font-size:0.82rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; transition:background 0.2s; }
+  .nav-cta:hover { background:var(--accent-light); }
+
+  /* PAGE HERO */
+  .page-hero {
+    padding-top: 68px;
+    background: var(--navy);
+    min-height: 52vh;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero-bg {
+    position:absolute; inset:0;
+    background-image: linear-gradient(rgba(30,107,172,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(30,107,172,0.06) 1px,transparent 1px);
+    background-size:60px 60px;
+  }
+  .page-hero-glow {
+    position:absolute; bottom:-200px; left:-100px;
+    width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(circle,rgba(30,107,172,0.15) 0%,transparent 65%);
+  }
+  .page-hero-inner {
+    position:relative; z-index:2;
+    padding: 5rem 8vw 4.5rem;
+    max-width:1100px; margin:0 auto; width:100%;
+  }
+  .breadcrumb {
+    display:flex; align-items:center; gap:10px;
+    font-size:0.78rem; color:rgba(255,255,255,0.4);
+    letter-spacing:0.1em; text-transform:uppercase;
+    margin-bottom:1.5rem;
+  }
+  .breadcrumb a { color:rgba(255,255,255,0.4); text-decoration:none; }
+  .breadcrumb a:hover { color:rgba(255,255,255,0.7); }
+  .page-eyebrow { font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent-light); margin-bottom:1rem; }
+  .page-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.4rem,4vw,3.6rem);
+    font-weight:500; color:#fff; line-height:1.18;
+    max-width:680px;
+  }
+  .page-title em { font-style:italic; color:var(--accent-light); }
+
+  /* GOLD BAR */
+  .gold-bar { height:4px; background:linear-gradient(90deg,var(--gold) 0%,var(--accent-light) 100%); }
+
+  /* INTRO SECTION */
+  .intro {
+    padding: 5.5rem 8vw;
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:start;
+  }
+  .section-label { font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-bottom:0.8rem; }
+  .intro-headline {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.5rem,2.4vw,2rem);
+    font-weight:500; color:var(--navy); line-height:1.3;
+    margin-bottom:1.5rem;
+  }
+  .intro-body p {
+    font-size:0.97rem; font-weight:300; color:var(--text-muted);
+    line-height:1.85; margin-bottom:1.2rem;
+  }
+  .intro-body p strong { font-weight:500; color:var(--navy); }
+  .intro-aside {
+    padding-top:1rem;
+    border-top:2px solid var(--gold);
+  }
+  .aside-quote {
+    font-family:'Playfair Display',serif;
+    font-size:1.5rem; font-weight:400; font-style:italic;
+    color:var(--navy); line-height:1.55; margin-bottom:2rem;
+  }
+  .aside-data { display:flex; flex-direction:column; gap:1.5rem; }
+  .aside-stat { display:flex; align-items:center; gap:1.2rem; }
+  .aside-stat-num {
+    font-family:'Playfair Display',serif;
+    font-size:2rem; font-weight:500; color:var(--accent);
+    min-width:80px;
+  }
+  .aside-stat-label { font-size:0.88rem; font-weight:300; color:var(--text-muted); line-height:1.5; }
+
+  /* BELIEF */
+  .belief {
+    background:var(--navy);
+    padding:6rem 8vw;
+  }
+  .belief-inner { max-width:1100px; margin:0 auto; }
+  .belief-header {
+    display:grid; grid-template-columns:1fr 1fr; gap:5rem;
+    margin-bottom:4rem; align-items:end;
+  }
+  .belief-headline {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.7rem,2.8vw,2.4rem);
+    font-weight:500; color:#fff; line-height:1.25;
+  }
+  .belief-intro { font-size:0.95rem; font-weight:300; color:rgba(255,255,255,0.6); line-height:1.8; }
+  .belief-pillars {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1px; background:rgba(200,214,229,0.1);
+  }
+  .pillar {
+    background:rgba(255,255,255,0.03);
+    padding:2rem 1.6rem;
+    border-bottom:2px solid transparent;
+    transition:border-color 0.3s, background 0.3s;
+  }
+  .pillar:hover { border-bottom-color:var(--accent-light); background:rgba(255,255,255,0.07); }
+  .pillar-num {
+    font-family:'Playfair Display',serif;
+    font-size:1.8rem; font-weight:400; color:rgba(74,157,212,0.3);
+    line-height:1; margin-bottom:1rem;
+  }
+  .pillar-title { font-size:0.92rem; font-weight:500; color:#fff; margin-bottom:0.7rem; line-height:1.3; }
+  .pillar-text { font-size:0.84rem; font-weight:300; color:rgba(255,255,255,0.55); line-height:1.7; }
+
+  /* APPROACH */
+  .approach { padding:6rem 8vw; background:var(--off-white); }
+  .approach-inner { max-width:1100px; margin:0 auto; }
+  .approach-header { margin-bottom:4rem; }
+  .approach-headline {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.7rem,2.8vw,2.4rem);
+    font-weight:500; color:var(--navy); line-height:1.25;
+    max-width:560px;
+  }
+  .approach-steps { display:flex; flex-direction:column; gap:0; }
+  .approach-step {
+    display:grid; grid-template-columns:80px 1fr 1fr;
+    gap:2rem; padding:2.5rem 0;
+    border-top:1px solid #D8D0C4;
+    align-items:start;
+  }
+  .approach-step:last-child { border-bottom:1px solid #D8D0C4; }
+  .step-num {
+    font-family:'Playfair Display',serif;
+    font-size:2.5rem; font-weight:400; color:var(--steel);
+    line-height:1;
+  }
+  .step-title { font-size:1rem; font-weight:500; color:var(--navy); line-height:1.35; padding-top:0.4rem; }
+  .step-text { font-size:0.9rem; font-weight:300; color:var(--text-muted); line-height:1.75; padding-top:0.4rem; }
+
+  /* FOOTPRINT */
+  .footprint { padding:5rem 8vw; background:var(--warm-white); }
+  .footprint-inner { max-width:1100px; margin:0 auto; }
+  .footprint-header { margin-bottom:3.5rem; }
+  .footprint-headline {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.5rem,2.4vw,2rem);
+    font-weight:500; color:var(--navy); line-height:1.3;
+  }
+  .footprint-grid {
+    display:grid; grid-template-columns:repeat(2,1fr);
+    gap:1px; background:#D8D0C4; margin-bottom:3rem;
+  }
+  .footprint-item {
+    background:var(--warm-white); padding:2rem 2rem;
+    display:flex; gap:1.5rem; align-items:start;
+  }
+  .footprint-icon {
+    width:36px; height:36px; border-radius:50%;
+    background:var(--navy); display:flex; align-items:center;
+    justify-content:center; flex-shrink:0;
+  }
+  .footprint-icon-inner { width:12px; height:12px; border-radius:50%; background:var(--accent-light); }
+  .footprint-stat { font-family:'Playfair Display',serif; font-size:2rem; font-weight:500; color:var(--accent); line-height:1; margin-bottom:0.4rem; }
+  .footprint-label { font-size:0.88rem; font-weight:300; color:var(--text-muted); line-height:1.5; }
+
+  /* IP CALLOUT */
+  .ip-callout {
+    background:var(--navy-mid);
+    padding:4rem 8vw;
+  }
+  .ip-inner {
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:2fr 1fr;
+    gap:4rem; align-items:center;
+  }
+  .ip-section-label { color:var(--accent-light); margin-bottom:0.8rem; font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; }
+  .ip-headline {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.4rem,2.2vw,1.9rem);
+    font-weight:500; color:#fff; line-height:1.35;
+    margin-bottom:1.2rem;
+  }
+  .ip-body { font-size:0.92rem; font-weight:300; color:rgba(255,255,255,0.65); line-height:1.8; }
+  .ip-tags { display:flex; flex-direction:column; gap:0.7rem; }
+  .ip-tag {
+    padding:0.8rem 1.2rem;
+    border:1px solid rgba(200,214,229,0.2);
+    font-size:0.85rem; font-weight:400; color:rgba(255,255,255,0.75);
+  }
+  .ip-tag strong { color:var(--accent-light); font-weight:500; }
+
+  /* CTA */
+  .cta-section { background:var(--navy); padding:6rem 8vw; text-align:center; position:relative; overflow:hidden; }
+  .cta-section::before {
+    content:''; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+    background-size:80px 80px;
+  }
+  .cta-inner { position:relative; z-index:2; max-width:620px; margin:0 auto; }
+  .cta-headline { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:500; color:#fff; line-height:1.25; margin-bottom:1.2rem; }
+  .cta-sub { font-size:1rem; font-weight:300; color:rgba(255,255,255,0.65); line-height:1.75; margin-bottom:2.5rem; }
+  .btn-primary { background:var(--accent); color:#fff; padding:0.9rem 2.2rem; font-family:'DM Sans',sans-serif; font-size:0.88rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; border:none; cursor:pointer; transition:background 0.2s; text-decoration:none; display:inline-block; }
+  .btn-primary:hover { background:var(--accent-light); }
+
+  footer { background:var(--navy); padding:2.5rem 8vw; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(200,214,229,0.1); }
+  .footer-logo { font-family:'Playfair Display',serif; font-size:0.95rem; color:rgba(255,255,255,0.5); }
+  .footer-copy { font-size:0.78rem; color:rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Morphis <span>Excellence Partners</span></div>
+  <ul class="nav-links">
+    <li><a href="about-us.html" class="active">About</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="maturity-assessments.html">Assessments</a></li>
+    <li><a href="#">Morphis Academy</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='contact.html'">Contact Us</button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>About Us</span></div>
+    <div class="page-eyebrow">About Morphis Excellence Partners</div>
+    <h1 class="page-title">We have done this <em>from the inside.</em></h1>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<!-- INTRO -->
+<section style="padding:0 8vw;">
+  <div class="intro" style="max-width:1100px; margin:0 auto;">
+    <div class="intro-body">
+      <div class="section-label">Who We Are</div>
+      <h2 class="intro-headline">A boutique consultancy led by practitioners — not by partners who delegate to analysts.</h2>
+      <p>Morphis Excellence Partners is a specialist consultancy focused on Operational Excellence, Business Transformation and Organisational Change. We work with medium to large enterprises across Europe and the Middle East that are serious about performance improvement — not just the conversation around it.</p>
+      <p>Our principals have spent careers <strong>inside</strong> organisations of the kind we serve — as Directors of Operations, Heads of OpEx, and Transformation Executives. We have held the P&amp;L accountability, navigated the board dynamics, and managed the workforce reality that transformation demands. That experience is not a selling point. It is the foundation of everything we do.</p>
+      <p>We established Morphis Excellence Partners as a limited company because we are building something permanent: a firm with rigour, reputation and a long-term commitment to the markets we serve. We are not experimenters. We are not generalists chasing the next trend. We are operators who have chosen to bring their expertise to clients who want results — not reassurance.</p>
+    </div>
+    <div class="intro-aside">
+      <div class="aside-quote">"The people who design the work are the people who deliver it."</div>
+      <div class="aside-data">
+        <div class="aside-stat">
+          <div class="aside-stat-num">€50M–€2B</div>
+          <div class="aside-stat-label">Turnover range of organisations we have worked within and alongside</div>
+        </div>
+        <div class="aside-stat">
+          <div class="aside-stat-num">100–3,000</div>
+          <div class="aside-stat-label">Employee range across client organisations</div>
+        </div>
+        <div class="aside-stat">
+          <div class="aside-stat-num">4</div>
+          <div class="aside-stat-label">Continents of hands-on operational experience — Europe, Africa, Middle East, Latin America</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BELIEF -->
+<section class="belief">
+  <div class="belief-inner">
+    <div class="belief-header">
+      <div>
+        <div class="section-label" style="color:var(--accent-light);">Our Conviction</div>
+        <h2 class="belief-headline">What we believe about lasting transformation.</h2>
+      </div>
+      <p class="belief-intro">Strategy without execution is ambition. Execution without capability is fragile. We build both — with the organisation's people at the centre, and commercial reality as the constant reference point.</p>
+    </div>
+    <div class="belief-pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">Skilled, empowered teams drive improvement — not programmes.</div>
+        <p class="pillar-text">We invest in building the internal capability that makes transformation self-sustaining. When we leave, the capability stays.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">Customer experience and cost discipline are not in tension.</div>
+        <p class="pillar-text">The best operational improvements deliver both. We design for that outcome from the outset, not as an afterthought.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">Fact-based decisions outperform gut-driven ones — every time.</div>
+        <p class="pillar-text">We establish the metrics, governance and rhythm that allow leadership to manage proactively, not reactively.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div class="pillar-title">Sustainable performance requires alignment across all levels.</div>
+        <p class="pillar-text">Vision must cascade into daily operations. We ensure that what matters to shareholders is visible and actionable on the shop floor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach">
+  <div class="approach-inner">
+    <div class="approach-header">
+      <div class="section-label">How We Work</div>
+      <h2 class="approach-headline">Disciplined. Practical. Transferable.</h2>
+    </div>
+    <div class="approach-steps">
+      <div class="approach-step">
+        <div class="step-num">01</div>
+        <div class="step-title">We diagnose before we prescribe.</div>
+        <p class="step-text">Every engagement begins with an honest assessment of where the organisation actually is — not where it believes it is. We use proprietary diagnostic frameworks developed from years of inside experience. No templates applied blindly. No recommendations made without evidence.</p>
+      </div>
+      <div class="approach-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Senior expertise, throughout. Not at the start and then delegated.</div>
+        <p class="step-text">Our principals lead the work at every stage. Clients engage us because of who we are — and they work with us throughout. There are no handoffs to junior teams. The judgement that wins the mandate is the judgement that delivers it.</p>
+      </div>
+      <div class="approach-step">
+        <div class="step-num">03</div>
+        <div class="step-title">We build capability, not dependence.</div>
+        <p class="step-text">Our measure of success is an organisation that no longer needs us for the work we have done together. We design every engagement around transferring skills and embedding behaviours — so that results compound after we leave, not deteriorate.</p>
+      </div>
+      <div class="approach-step">
+        <div class="step-num">04</div>
+        <div class="step-title">We are direct about what we find — and what we cannot do.</div>
+        <p class="step-text">We tell clients what they need to hear, not what they want to hear. And if a challenge falls outside our focused practice areas, we say so. Our reputation depends on credibility, not on winning every mandate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTPRINT -->
+<section class="footprint">
+  <div class="footprint-inner">
+    <div class="footprint-header">
+      <div class="section-label">Our Track Record</div>
+      <h2 class="footprint-headline">International experience. Tangible outcomes.</h2>
+    </div>
+    <div class="footprint-grid">
+      <div class="footprint-item">
+        <div class="footprint-icon"><div class="footprint-icon-inner"></div></div>
+        <div>
+          <div class="footprint-stat">Europe &amp; Middle East</div>
+          <div class="footprint-label">Primary operating regions — with direct experience spanning Africa and Latin America</div>
+        </div>
+      </div>
+      <div class="footprint-item">
+        <div class="footprint-icon"><div class="footprint-icon-inner"></div></div>
+        <div>
+          <div class="footprint-stat">4 Sectors</div>
+          <div class="footprint-label">Deep experience across Financial Services, Insurance, Manufacturing and Hospitality</div>
+        </div>
+      </div>
+      <div class="footprint-item">
+        <div class="footprint-icon"><div class="footprint-icon-inner"></div></div>
+        <div>
+          <div class="footprint-stat">−50%</div>
+          <div class="footprint-label">End-to-end cycle time reduction achieved in operational transformation engagements</div>
+        </div>
+      </div>
+      <div class="footprint-item">
+        <div class="footprint-icon"><div class="footprint-icon-inner"></div></div>
+        <div>
+          <div class="footprint-stat">90%</div>
+          <div class="footprint-label">Positive employee feedback across transformation programmes — because we manage the people side, not just the process side</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IP CALLOUT -->
+<section class="ip-callout">
+  <div class="ip-inner">
+    <div>
+      <div class="ip-section-label">Our Intellectual Property</div>
+      <h2 class="ip-headline">Two areas where we bring proprietary frameworks — not borrowed methodology.</h2>
+      <p class="ip-body">Our Change Management approach and our suite of Maturity Assessment models are built on frameworks we have developed ourselves — informed by years of running transformation from the inside and refined across multiple sectors and geographies. They are practitioner tools, not academic constructs. They work because they were built in the field.</p>
+    </div>
+    <div class="ip-tags">
+      <div class="ip-tag"><strong>Proprietary:</strong> Change Management Framework</div>
+      <div class="ip-tag"><strong>Proprietary:</strong> Operational Excellence Maturity Assessment</div>
+      <div class="ip-tag"><strong>Proprietary:</strong> TPM Maturity Assessment</div>
+      <div class="ip-tag"><strong>Proprietary:</strong> BPM &amp; KPI Maturity Assessment</div>
+      <div class="ip-tag"><strong>Proprietary:</strong> Change Readiness Assessment</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-headline">Talk to us directly.</h2>
+    <p class="cta-sub">No junior intake process. No generic discovery call. When you contact Morphis Excellence Partners, you speak to a principal from the first conversation.</p>
+    <a href="contact.html" class="btn-primary">Get in Touch</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Morphis Excellence Partners Ltd</div>
+  <div class="footer-copy">Europe &amp; Middle East · morphisexcellence.com</div>
+</footer>
+
+</body>
+</html>

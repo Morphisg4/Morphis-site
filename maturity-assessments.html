@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maturity Assessments – Morphis Excellence Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1F3C;
+    --navy-mid: #1A3460;
+    --accent: #1E6BAC;
+    --accent-light: #4A9DD4;
+    --steel: #C8D6E5;
+    --off-white: #F7F5F0;
+    --warm-white: #FDFCFA;
+    --text-muted: #6B7A8D;
+    --gold: #B8935A;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--warm-white); color:var(--navy); overflow-x:hidden; }
+
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(13,31,60,0.96); backdrop-filter:blur(8px);
+    padding:0 5vw; display:flex; align-items:center;
+    justify-content:space-between; height:68px;
+    border-bottom:1px solid rgba(200,214,229,0.15);
+  }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.1rem; color:#fff; letter-spacing:0.02em; }
+  .nav-logo span { color:var(--accent-light); }
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.85rem; font-weight:400; letter-spacing:0.04em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color:#fff; }
+  .nav-cta { background:var(--accent); color:#fff; border:none; padding:0.55rem 1.4rem; font-family:'DM Sans',sans-serif; font-size:0.82rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; transition:background 0.2s; }
+  .nav-cta:hover { background:var(--accent-light); }
+
+  /* PAGE HERO */
+  .page-hero {
+    padding-top:68px; background:var(--navy);
+    min-height:56vh; display:flex; align-items:flex-end;
+    position:relative; overflow:hidden;
+  }
+  .page-hero-bg {
+    position:absolute; inset:0;
+    background-image:linear-gradient(rgba(30,107,172,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(30,107,172,0.06) 1px,transparent 1px);
+    background-size:60px 60px;
+  }
+  .page-hero-glow {
+    position:absolute; top:-100px; right:-100px;
+    width:700px; height:700px; border-radius:50%;
+    background:radial-gradient(circle,rgba(30,107,172,0.14) 0%,transparent 65%);
+  }
+  .page-hero-inner {
+    position:relative; z-index:2;
+    padding:5rem 8vw 4.5rem; max-width:1100px; margin:0 auto; width:100%;
+  }
+  .breadcrumb { display:flex; align-items:center; gap:10px; font-size:0.78rem; color:rgba(255,255,255,0.4); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1.5rem; }
+  .breadcrumb a { color:rgba(255,255,255,0.4); text-decoration:none; }
+  .page-eyebrow { font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent-light); margin-bottom:1rem; }
+  .page-title { font-family:'Playfair Display',serif; font-size:clamp(2.2rem,3.8vw,3.4rem); font-weight:500; color:#fff; line-height:1.18; max-width:700px; margin-bottom:1.5rem; }
+  .page-title em { font-style:italic; color:var(--accent-light); }
+  .page-intro { font-size:1.05rem; font-weight:300; color:rgba(255,255,255,0.68); line-height:1.8; max-width:620px; }
+
+  .gold-bar { height:4px; background:linear-gradient(90deg,var(--gold) 0%,var(--accent-light) 100%); }
+
+  .section-label { font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-bottom:0.8rem; }
+
+  /* VALUE SECTION */
+  .value-section { padding:6rem 8vw; background:var(--warm-white); }
+  .value-inner { max-width:1100px; margin:0 auto; }
+  .value-header { display:grid; grid-template-columns:1fr 1fr; gap:5rem; margin-bottom:5rem; align-items:end; }
+  .value-headline { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:500; color:var(--navy); line-height:1.22; }
+  .value-headline em { font-style:italic; color:var(--accent); }
+  .value-intro p { font-size:0.96rem; font-weight:300; color:var(--text-muted); line-height:1.85; margin-bottom:1.2rem; }
+  .value-intro p strong { font-weight:500; color:var(--navy); }
+
+  /* COMPASS CALLOUT */
+  .compass-callout {
+    background:var(--navy);
+    padding:4rem 4rem;
+    margin-bottom:5rem;
+    display:grid; grid-template-columns:auto 1fr; gap:3rem; align-items:center;
+    border-left:4px solid var(--gold);
+  }
+  .compass-icon {
+    width:72px; height:72px; border-radius:50%;
+    border:1px solid rgba(74,157,212,0.3);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .compass-icon-inner {
+    width:32px; height:32px;
+    border:2px solid var(--accent-light);
+    border-radius:50%;
+    position:relative;
+  }
+  .compass-needle {
+    position:absolute; top:50%; left:50%;
+    width:2px; height:14px;
+    background:var(--accent-light);
+    transform:translate(-50%,-100%) rotate(30deg);
+    transform-origin:bottom center;
+  }
+  .compass-quote { font-family:'Playfair Display',serif; font-size:clamp(1.3rem,2.2vw,1.8rem); font-weight:400; font-style:italic; color:#fff; line-height:1.5; margin-bottom:0.8rem; }
+  .compass-sub { font-size:0.9rem; font-weight:300; color:rgba(255,255,255,0.55); line-height:1.7; }
+
+  /* VALUE PILLARS */
+  .value-pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#D8D0C4; margin-bottom:5rem; }
+  .value-pillar { background:var(--warm-white); padding:2.5rem 2rem; }
+  .pillar-num { font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:400; color:var(--steel); line-height:1; margin-bottom:1rem; }
+  .pillar-title { font-size:1rem; font-weight:500; color:var(--navy); margin-bottom:0.8rem; line-height:1.35; }
+  .pillar-text { font-size:0.88rem; font-weight:300; color:var(--text-muted); line-height:1.75; }
+
+  /* WHAT GOOD LOOKS LIKE */
+  .what-good { background:var(--off-white); padding:5rem 8vw; border-top:1px solid #D8D0C4; }
+  .what-good-inner { max-width:1100px; margin:0 auto; }
+  .what-good-headline { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,2.6vw,2.2rem); font-weight:500; color:var(--navy); line-height:1.25; margin-bottom:1rem; }
+  .what-good-sub { font-size:0.97rem; font-weight:300; color:var(--text-muted); line-height:1.8; max-width:680px; margin-bottom:3.5rem; }
+  .good-bad-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:#D8D0C4; }
+  .good-col { background:var(--warm-white); padding:2.5rem 2.5rem; }
+  .good-col-header { display:flex; align-items:center; gap:1rem; margin-bottom:2rem; padding-bottom:1.2rem; border-bottom:2px solid var(--gold); }
+  .good-col-label { font-size:0.8rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--navy); }
+  .col-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .col-dot.red { background:#C0392B; }
+  .col-dot.green { background:#1E8449; }
+  .good-item { display:flex; gap:1rem; margin-bottom:1.2rem; align-items:start; }
+  .good-item-marker { font-size:0.9rem; color:var(--text-muted); margin-top:0.1rem; flex-shrink:0; width:16px; }
+  .good-item-text { font-size:0.9rem; font-weight:300; color:var(--text-muted); line-height:1.6; }
+  .bad-col { background:#F7F5F0; }
+
+  /* MATURITY LEVELS */
+  .maturity-levels { padding:5rem 8vw; background:var(--navy); }
+  .maturity-inner { max-width:1100px; margin:0 auto; }
+  .maturity-header { margin-bottom:3.5rem; }
+  .maturity-headline { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,2.6vw,2.2rem); font-weight:500; color:#fff; line-height:1.25; }
+  .maturity-sub { font-size:0.95rem; font-weight:300; color:rgba(255,255,255,0.6); line-height:1.75; max-width:620px; margin-top:0.8rem; }
+  .levels-track { display:flex; gap:1px; background:rgba(200,214,229,0.1); }
+  .level-box { flex:1; padding:2rem 1.5rem; background:rgba(255,255,255,0.03); border-bottom:3px solid transparent; transition:background 0.3s; }
+  .level-box:hover { background:rgba(255,255,255,0.08); }
+  .level-box.l1 { border-bottom-color:#6B7A8D; }
+  .level-box.l2 { border-bottom-color:#4A9DD4; }
+  .level-box.l3 { border-bottom-color:#1E8449; }
+  .level-box.l4 { border-bottom-color:#B8935A; }
+  .level-box.l5 { border-bottom-color:#C0392B; }
+  .level-num { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:400; color:rgba(255,255,255,0.2); line-height:1; margin-bottom:0.5rem; }
+  .level-name { font-size:0.82rem; font-weight:500; color:#fff; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.7rem; }
+  .level-desc { font-size:0.82rem; font-weight:300; color:rgba(255,255,255,0.5); line-height:1.6; }
+
+  /* HOW WE ASSESS */
+  .how-we-assess { padding:5.5rem 8vw; background:var(--warm-white); }
+  .how-inner { max-width:1100px; margin:0 auto; }
+  .how-header { margin-bottom:4rem; }
+  .how-headline { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,2.6vw,2.2rem); font-weight:500; color:var(--navy); line-height:1.25; }
+  .how-sub { font-size:0.95rem; font-weight:300; color:var(--text-muted); line-height:1.75; max-width:600px; margin-top:0.8rem; }
+  .how-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:#D8D0C4; }
+  .how-step { background:var(--warm-white); padding:2.5rem 1.8rem; }
+  .step-num { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:400; color:var(--steel); line-height:1; margin-bottom:1rem; }
+  .step-title { font-size:0.95rem; font-weight:500; color:var(--navy); margin-bottom:0.7rem; line-height:1.35; }
+  .step-text { font-size:0.85rem; font-weight:300; color:var(--text-muted); line-height:1.7; }
+
+  /* ASSESSMENT PORTFOLIO */
+  .portfolio { padding:6rem 8vw; background:var(--off-white); border-top:1px solid #D8D0C4; }
+  .portfolio-inner { max-width:1100px; margin:0 auto; }
+  .portfolio-header { margin-bottom:4rem; }
+  .portfolio-headline { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,2.6vw,2.2rem); font-weight:500; color:var(--navy); line-height:1.25; }
+  .portfolio-sub { font-size:0.95rem; font-weight:300; color:var(--text-muted); line-height:1.75; max-width:620px; margin-top:0.8rem; }
+  .assessments-grid { display:flex; flex-direction:column; gap:1px; background:#D8D0C4; }
+  .assessment-row {
+    background:var(--warm-white); display:grid;
+    grid-template-columns:2fr 2fr 1fr;
+    gap:0; cursor:pointer;
+    transition:background 0.3s;
+  }
+  .assessment-row:hover { background:var(--navy); }
+  .assessment-main { padding:2.5rem 2.5rem; border-right:1px solid #D8D0C4; }
+  .assessment-row:hover .assessment-main { border-right-color:rgba(200,214,229,0.15); }
+  .assessment-tag { display:inline-block; font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); background:rgba(30,107,172,0.08); padding:0.25rem 0.8rem; margin-bottom:1rem; }
+  .assessment-row:hover .assessment-tag { color:var(--accent-light); background:rgba(74,157,212,0.15); }
+  .assessment-name { font-size:1.1rem; font-weight:500; color:var(--navy); line-height:1.3; margin-bottom:0.7rem; transition:color 0.3s; }
+  .assessment-row:hover .assessment-name { color:#fff; }
+  .assessment-desc { font-size:0.88rem; font-weight:300; color:var(--text-muted); line-height:1.7; transition:color 0.3s; }
+  .assessment-row:hover .assessment-desc { color:rgba(255,255,255,0.65); }
+  .assessment-meta { padding:2.5rem 2rem; border-right:1px solid #D8D0C4; }
+  .assessment-row:hover .assessment-meta { border-right-color:rgba(200,214,229,0.15); }
+  .meta-item { margin-bottom:1.2rem; }
+  .meta-label { font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem; transition:color 0.3s; }
+  .assessment-row:hover .meta-label { color:rgba(255,255,255,0.4); }
+  .meta-value { font-size:0.9rem; font-weight:400; color:var(--navy); line-height:1.4; transition:color 0.3s; }
+  .assessment-row:hover .meta-value { color:rgba(255,255,255,0.8); }
+  .assessment-action { padding:2.5rem 2rem; display:flex; align-items:center; justify-content:center; }
+  .action-arrow { font-size:1.5rem; color:var(--steel); transition:color 0.3s, transform 0.3s; }
+  .assessment-row:hover .action-arrow { color:#fff; transform:translateX(6px); }
+
+  /* IP BADGE */
+  .ip-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(184,147,90,0.1); border:1px solid rgba(184,147,90,0.3); padding:0.4rem 1rem; margin-top:0.8rem; }
+  .ip-badge-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+  .ip-badge-text { font-size:0.72rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); }
+  .assessment-row:hover .ip-badge { background:rgba(184,147,90,0.15); }
+
+  /* CTA */
+  .cta-section { background:var(--navy-mid); padding:6rem 8vw; text-align:center; position:relative; overflow:hidden; }
+  .cta-section::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px); background-size:80px 80px; }
+  .cta-inner { position:relative; z-index:2; max-width:640px; margin:0 auto; }
+  .cta-headline { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.5rem); font-weight:500; color:#fff; line-height:1.25; margin-bottom:1.2rem; }
+  .cta-sub { font-size:0.97rem; font-weight:300; color:rgba(255,255,255,0.65); line-height:1.8; margin-bottom:2.5rem; }
+  .btn-primary { background:var(--accent); color:#fff; padding:0.9rem 2.2rem; font-family:'DM Sans',sans-serif; font-size:0.88rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; border:none; cursor:pointer; transition:background 0.2s; text-decoration:none; display:inline-block; }
+  .btn-primary:hover { background:var(--accent-light); }
+  .btn-ghost-light { color:rgba(255,255,255,0.6); font-size:0.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:8px; margin-left:1.5rem; transition:color 0.2s; }
+  .btn-ghost-light:hover { color:#fff; }
+
+  footer { background:var(--navy); padding:2.5rem 8vw; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(200,214,229,0.1); }
+  .footer-logo { font-family:'Playfair Display',serif; font-size:0.95rem; color:rgba(255,255,255,0.5); }
+  .footer-copy { font-size:0.78rem; color:rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Morphis <span>Excellence Partners</span></div>
+  <ul class="nav-links">
+    <li><a href="about-us.html">About</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="maturity-assessments.html" class="active">Assessments</a></li>
+    <li><a href="#">Morphis Academy</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='contact.html'">Contact Us</button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Assessments</span></div>
+    <div class="page-eyebrow">Maturity Assessments</div>
+    <h1 class="page-title">The honest picture your organisation <em>needs to see.</em></h1>
+    <p class="page-intro">A structured maturity assessment does not tell you what you want to hear. It tells you where you actually are — and gives leadership the evidence, the language and the roadmap to act with confidence.</p>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<!-- VALUE OF STRUCTURED ASSESSMENT -->
+<section class="value-section">
+  <div class="value-inner">
+    <div class="value-header">
+      <div>
+        <div class="section-label">Why Assessment Matters</div>
+        <h2 class="value-headline">Most organisations are managing on <em>assumptions.</em> A maturity assessment replaces them with facts.</h2>
+      </div>
+      <div class="value-intro">
+        <p>Leaders at every level hold views about the state of their operations. Some of those views are accurate. Many are not — shaped by incomplete data, internal politics, or the natural tendency to judge current performance against what things used to be like, rather than against what genuinely good looks like.</p>
+        <p>A structured maturity assessment cuts through that noise. It provides an <strong>objective, evidence-based picture</strong> of where the organisation currently stands — across the specific dimensions that determine whether improvement programmes succeed, whether strategy translates into execution, and whether results are sustained or gradually eroded.</p>
+        <p>This is not a satisfaction survey. It is not a health check that produces a coloured dashboard and a generalised recommendation list. It is a diagnostic instrument — built from practitioner experience, calibrated against real-world benchmarks, and designed to produce a roadmap that leadership can act on immediately.</p>
+      </div>
+    </div>
+
+    <!-- COMPASS CALLOUT -->
+    <div class="compass-callout">
+      <div class="compass-icon">
+        <div class="compass-icon-inner">
+          <div class="compass-needle"></div>
+        </div>
+      </div>
+      <div>
+        <div class="compass-quote">"A maturity assessment is not a verdict. It is a compass — it tells you where you are so you can navigate to where you need to be."</div>
+        <div class="compass-sub">The value is not in the score. It is in the shared clarity it creates across leadership — the common language, the prioritised gaps, and the confidence to invest in the right things rather than the visible things.</div>
+      </div>
+    </div>
+
+    <!-- VALUE PILLARS -->
+    <div class="value-pillars">
+      <div class="value-pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">It replaces opinion with evidence.</div>
+        <p class="pillar-text">Leadership teams often disagree — sometimes openly, often silently — about what the real problems are. A structured assessment creates shared facts. It is harder to defend a position when evidence says otherwise, and far easier to align behind a priority when everyone is reading from the same diagnosis.</p>
+      </div>
+      <div class="value-pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">It focuses effort where it matters most.</div>
+        <p class="pillar-text">Without a structured assessment, improvement energy disperses — following the loudest voices, the most recent crisis, or the most visible symptom. A maturity assessment identifies the highest-leverage gaps: the specific weaknesses that, if closed, will most significantly move the needle on performance, cost and customer experience.</p>
+      </div>
+      <div class="value-pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">It turns strategy into a credible roadmap.</div>
+        <p class="pillar-text">Ambitions without a grounded baseline are wishes. The assessment connects strategic intent to operational reality — giving leadership a sequence, a prioritisation logic, and a set of measurable milestones that make the journey from current state to target state concrete and manageable.</p>
+      </div>
+      <div class="value-pillar">
+        <div class="pillar-num">04</div>
+        <div class="pillar-title">It measures what cannot otherwise be seen.</div>
+        <p class="pillar-text">Financial KPIs tell you outcomes. A maturity assessment tells you why. It diagnoses the management system behaviours, cultural conditions and structural weaknesses that produce those outcomes — giving leadership a lever to pull, not just a number to improve.</p>
+      </div>
+      <div class="value-pillar">
+        <div class="pillar-num">05</div>
+        <div class="pillar-title">It tracks genuine progress over time.</div>
+        <p class="pillar-text">Designed for periodic re-assessment, our models allow organisations to measure maturity improvement quarter by quarter and year by year — distinguishing genuine capability development from short-term performance variation, and validating that investment is delivering lasting change.</p>
+      </div>
+      <div class="value-pillar">
+        <div class="pillar-num">06</div>
+        <div class="pillar-title">It builds the case for investment.</div>
+        <p class="pillar-text">A board or finance function that sees a quantified gap — with an estimated cost of that gap in terms of lost OEE, productivity erosion, or failed change programmes — responds differently to an investment proposal than one handed a consulting proposal without evidence. The assessment builds that case.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT GOOD LOOKS LIKE -->
+<section class="what-good">
+  <div class="what-good-inner">
+    <div class="section-label">The Diagnostic Difference</div>
+    <h2 class="what-good-headline">Without a structured assessment — and with one.</h2>
+    <p class="what-good-sub">The contrast is not subtle. Organisations that invest in structured diagnosis before committing to improvement programmes consistently achieve better outcomes, faster adoption, and higher sustainability. Those that do not repeat familiar patterns.</p>
+    <div class="good-bad-grid">
+      <div class="good-col bad-col">
+        <div class="good-col-header">
+          <div class="col-dot red"></div>
+          <div class="good-col-label">Without structured assessment</div>
+        </div>
+        <div class="good-item"><div class="good-item-marker">—</div><div class="good-item-text">Improvement priorities set by the loudest voice in the room, the most recent incident, or last year's consultant's recommendation.</div></div>
+        <div class="good-item"><div class="good-item-marker">—</div><div class="good-item-text">Leadership alignment is assumed. Divergent views about what the real problems are surface mid-programme — slowing execution and eroding trust.</div></div>
+        <div class="good-item"><div class="good-item-marker">—</div><div class="good-item-text">Investment goes to visible symptoms, not root causes. The presenting problem gets addressed. The underlying weakness remains.</div></div>
+        <div class="good-item"><div class="good-item-marker">—</div><div class="good-item-text">Progress is measured by activity — training delivered, workshops run, projects launched. Actual capability change is never verified.</div></div>
+        <div class="good-item"><div class="good-item-marker">—</div><div class="good-item-text">The organisation repeats the improvement cycle every two to three years, each time surprised that gains from the last programme did not hold.</div></div>
+      </div>
+      <div class="good-col">
+        <div class="good-col-header">
+          <div class="col-dot green"></div>
+          <div class="good-col-label">With a structured maturity assessment</div>
+        </div>
+        <div class="good-item"><div class="good-item-marker">+</div><div class="good-item-text">Improvement priorities are evidence-based and sequenced — addressing the root cause gaps that drive multiple symptoms simultaneously.</div></div>
+        <div class="good-item"><div class="good-item-marker">+</div><div class="good-item-text">Leadership alignment is built on shared facts. A common language and common baseline replaces divergent internal narratives.</div></div>
+        <div class="good-item"><div class="good-item-marker">+</div><div class="good-item-text">Investment is targeted at the highest-leverage gaps. Resources are concentrated where they will move the needle most — not spread thinly.</div></div>
+        <div class="good-item"><div class="good-item-marker">+</div><div class="good-item-text">Progress is tracked against the same framework used for the initial assessment — enabling genuine measurement of capability development over time.</div></div>
+        <div class="good-item"><div class="good-item-marker">+</div><div class="good-item-text">Each successive improvement cycle builds on the last. The organisation develops permanent capability — and reduces its dependence on external support.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATURITY LEVELS -->
+<section class="maturity-levels">
+  <div class="maturity-inner">
+    <div class="maturity-header">
+      <div class="section-label" style="color:var(--accent-light);">The Scoring Model</div>
+      <h2 class="maturity-headline">Five levels. One honest picture.</h2>
+      <p class="maturity-sub">All Morphis maturity assessments use a consistent five-level scoring model — from 0 to 100 — so that results are comparable across assessments, over time, and across sites. Each level has clear behavioural anchors, not vague descriptors.</p>
+    </div>
+    <div class="levels-track">
+      <div class="level-box l1">
+        <div class="level-num">1</div>
+        <div class="level-name">Unaware</div>
+        <p class="level-desc">Practices absent or informal. No consistent approach. Performance driven by individual effort, not system.</p>
+      </div>
+      <div class="level-box l2">
+        <div class="level-num">2</div>
+        <div class="level-name">Emerging</div>
+        <p class="level-desc">Some practices in place but inconsistently applied. Awareness exists. Results are unpredictable.</p>
+      </div>
+      <div class="level-box l3">
+        <div class="level-num">3</div>
+        <div class="level-name">Defined</div>
+        <p class="level-desc">Standardised processes established and applied. Consistent performance. Improvement is managed, not accidental.</p>
+      </div>
+      <div class="level-box l4">
+        <div class="level-num">4</div>
+        <div class="level-name">Advanced</div>
+        <p class="level-desc">Practices deeply embedded. Proactive management. Results measurably above industry average. Culture of improvement visible.</p>
+      </div>
+      <div class="level-box l5">
+        <div class="level-num">5</div>
+        <div class="level-name">Excellence</div>
+        <p class="level-desc">World-class practice. Continuous innovation. Recognised benchmark for industry peers. Self-sustaining improvement culture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE ASSESS -->
+<section class="how-we-assess">
+  <div class="how-inner">
+    <div class="how-header">
+      <div class="section-label">How It Works</div>
+      <h2 class="how-headline">Two modes. The same rigour.</h2>
+      <p class="how-sub">Our assessments can be run as a self-assessment — completed by the client team in 15–25 minutes — or as a full consultant-led diagnostic, combining structured interviews, on-site observation, and data analysis over two to three weeks. Both produce a score. Only the consultant-led version produces a diagnosis.</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Scope & Briefing</div>
+        <p class="step-text">We align on the assessment scope — which business unit, site, or function — and brief the relevant stakeholders. Context matters: the same maturity score means different things in different operating environments.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Data Gathering</div>
+        <p class="step-text">For consultant-led assessments, we combine structured questionnaires with direct observation, process walkthroughs, documentation review, and leadership interviews. We go where the work actually happens.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Scoring & Analysis</div>
+        <p class="step-text">Each dimension is scored against defined maturity anchors. Results are aggregated to theme and overall scores, with cross-dimensional analysis to identify the root-cause gaps driving multiple weaknesses.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Findings & Roadmap</div>
+        <p class="step-text">We present findings directly to leadership — with the strengths acknowledged, the gaps named clearly, and a prioritised improvement roadmap with sequenced actions, owners and realistic timelines. No softening. No inflation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT PORTFOLIO -->
+<section class="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-header">
+      <div class="section-label">Our Assessment Portfolio</div>
+      <h2 class="portfolio-headline">Five proprietary frameworks. Each built from the inside out.</h2>
+      <p class="portfolio-sub">Each assessment in the Morphis portfolio is a Morphis original — developed from decades of practitioner experience, not adapted from academic frameworks or licensed from third parties. They are designed to work as a suite, with results that connect and reinforce each other.</p>
+    </div>
+
+    <div class="assessments-grid">
+
+      <!-- OpEx & CI -->
+      <div class="assessment-row" onclick="location.href='assessment-opex-ci.html'">
+        <div class="assessment-main">
+          <div class="assessment-tag">Flagship Assessment</div>
+          <div class="assessment-name">Operational Excellence &amp; Continuous Improvement Maturity Assessment</div>
+          <p class="assessment-desc">The broadest diagnostic in the Morphis portfolio. Evaluates how deeply continuous improvement principles are embedded across the organisation — not whether improvement tools exist, but whether they are applied systematically and delivering sustained results. The starting point for any serious OpEx programme.</p>
+          <div class="ip-badge"><div class="ip-badge-dot"></div><div class="ip-badge-text">Morphis Proprietary Framework</div></div>
+        </div>
+        <div class="assessment-meta">
+          <div class="meta-item">
+            <div class="meta-label">Structure</div>
+            <div class="meta-value">6 Themes · 18 Subcategories · 60–75 Questions</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Time</div>
+            <div class="meta-value">20–25 min (self-assessment) · 2–3 weeks (consultant-led)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Target</div>
+            <div class="meta-value">Operations leaders, CI directors, plant managers, senior leadership</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Scope</div>
+            <div class="meta-value">Industry agnostic — manufacturing, services, logistics, healthcare</div>
+          </div>
+        </div>
+        <div class="assessment-action"><div class="action-arrow">→</div></div>
+      </div>
+
+      <!-- TPM -->
+      <div class="assessment-row" onclick="location.href='assessment-tpm.html'">
+        <div class="assessment-main">
+          <div class="assessment-tag">Asset-Intensive Operations</div>
+          <div class="assessment-name">Total Productive Maintenance (TPM) Maturity Assessment</div>
+          <p class="assessment-desc">A pillar-by-pillar diagnostic of TPM implementation effectiveness, built around the proven 8-pillar framework — extended with over 20 years of Morphis implementation experience. Goes beyond activity tracking to assess whether TPM is delivering measurable improvements in OEE, quality, safety and maintenance cost. Anchored to OEE benchmarks at every maturity level.</p>
+          <div class="ip-badge"><div class="ip-badge-dot"></div><div class="ip-badge-text">Morphis Proprietary Framework</div></div>
+        </div>
+        <div class="assessment-meta">
+          <div class="meta-item">
+            <div class="meta-label">Structure</div>
+            <div class="meta-value">Foundation + 8 Pillars · 72 Questions · OEE-anchored scoring</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Time</div>
+            <div class="meta-value">20–25 min (self-assessment) · 2–3 weeks (consultant-led)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Target</div>
+            <div class="meta-value">Plant managers, maintenance managers, operations directors, COO</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Scope</div>
+            <div class="meta-value">Manufacturing, process industries, asset-intensive operations</div>
+          </div>
+        </div>
+        <div class="assessment-action"><div class="action-arrow">→</div></div>
+      </div>
+
+      <!-- Daily Management System -->
+      <div class="assessment-row" onclick="location.href='assessment-dms.html'">
+        <div class="assessment-main">
+          <div class="assessment-tag">Management Operating System</div>
+          <div class="assessment-name">Daily Management System (DMS) Maturity Assessment</div>
+          <p class="assessment-desc">The assessment that answers the question most OpEx programmes cannot: "We have the tools — so why aren't we improving?" DMS diagnoses the management operating system that determines whether operational excellence tools and improvement programmes actually function on a daily basis. It is the missing piece in most improvement diagnostics.</p>
+          <div class="ip-badge"><div class="ip-badge-dot"></div><div class="ip-badge-text">Morphis Proprietary Framework</div></div>
+        </div>
+        <div class="assessment-meta">
+          <div class="meta-item">
+            <div class="meta-label">Structure</div>
+            <div class="meta-value">7 Themes · 21 Subcategories · 55–69 Questions</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Time</div>
+            <div class="meta-value">20–25 min (self-assessment) · 2–3 weeks (consultant-led)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Target</div>
+            <div class="meta-value">Operations managers, site directors, CI leaders, management teams</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Scope</div>
+            <div class="meta-value">Manufacturing, logistics, services — any performance-managed operation</div>
+          </div>
+        </div>
+        <div class="assessment-action"><div class="action-arrow">→</div></div>
+      </div>
+
+      <!-- KPI -->
+      <div class="assessment-row" onclick="location.href='assessment-kpi.html'">
+        <div class="assessment-main">
+          <div class="assessment-tag">Performance Management</div>
+          <div class="assessment-name">KPI Maturity Assessment</div>
+          <p class="assessment-desc">Most organisations believe they have good KPIs. Most do not. This assessment evaluates how effectively an organisation defines, measures, governs and uses Key Performance Indicators to drive business performance — distinguishing between organisations that have metrics and organisations that have performance management systems that actually change behaviour.</p>
+          <div class="ip-badge"><div class="ip-badge-dot"></div><div class="ip-badge-text">Morphis Proprietary Framework</div></div>
+        </div>
+        <div class="assessment-meta">
+          <div class="meta-item">
+            <div class="meta-label">Structure</div>
+            <div class="meta-value">5 Themes · 15 Subcategories · 50–60 Questions</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Time</div>
+            <div class="meta-value">15–20 min (self-assessment) · 2–3 weeks (consultant-led)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Target</div>
+            <div class="meta-value">Function leaders, performance teams, CEO, CFO, operations directors</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Scope</div>
+            <div class="meta-value">Any business function — Operations, Sales, Finance, HR, Supply Chain</div>
+          </div>
+        </div>
+        <div class="assessment-action"><div class="action-arrow">→</div></div>
+      </div>
+
+      <!-- Change Readiness -->
+      <div class="assessment-row" onclick="location.href='assessment-change-readiness.html'">
+        <div class="assessment-main">
+          <div class="assessment-tag">Change &amp; Transformation</div>
+          <div class="assessment-name">Change Readiness &amp; Transformation Maturity Assessment</div>
+          <p class="assessment-desc">The human and organisational dimension of transformation — the one that most improvement programmes neglect until it is too late. This assessment diagnoses why good solutions fail to stick: leadership that goes passive, resistance that is suppressed rather than engaged, capability gaps that close on paper but not in practice. Use it before, during and after any significant change programme.</p>
+          <div class="ip-badge"><div class="ip-badge-dot"></div><div class="ip-badge-text">Morphis Proprietary Framework</div></div>
+        </div>
+        <div class="assessment-meta">
+          <div class="meta-item">
+            <div class="meta-label">Structure</div>
+            <div class="meta-value">7 Themes · 21 Subcategories · 50–64 Questions</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Time</div>
+            <div class="meta-value">15–20 min (self-assessment) · 2–3 weeks (consultant-led)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Target</div>
+            <div class="meta-value">Senior leaders, change sponsors, HR/OD, CI leaders, project managers</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">When to use</div>
+            <div class="meta-value">Before launch · Mid-implementation · Post-implementation sustainability check</div>
+          </div>
+        </div>
+        <div class="assessment-action"><div class="action-arrow">→</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-headline">Not sure which assessment is right for your situation?</h2>
+    <p class="cta-sub">The assessments are designed to work as a suite — but most engagements start with one. We will tell you honestly which one addresses your most pressing question, and whether a self-assessment or consultant-led diagnostic is appropriate given what you are trying to achieve.</p>
+    <a href="contact.html" class="btn-primary">Speak to a Principal</a>
+    <a href="contact.html" class="btn-ghost-light">Download overview →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Morphis Excellence Partners Ltd</div>
+  <div class="footer-copy">Europe &amp; Middle East · morphisexcellence.com</div>
+</footer>
+
+</body>
+</html>

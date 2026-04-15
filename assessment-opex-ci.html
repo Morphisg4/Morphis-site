@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operational Excellence Maturity Assessment – Morphis Excellence Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1F3C; --navy-mid: #1A3460; --accent: #1E6BAC;
+    --accent-light: #4A9DD4; --steel: #C8D6E5; --off-white: #F7F5F0;
+    --warm-white: #FDFCFA; --text-muted: #6B7A8D; --gold: #B8935A;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--warm-white); color:var(--navy); overflow-x:hidden; }
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(13,31,60,0.96); backdrop-filter:blur(8px); padding:0 5vw; display:flex; align-items:center; justify-content:space-between; height:68px; border-bottom:1px solid rgba(200,214,229,0.15); }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.1rem; color:#fff; letter-spacing:0.02em; }
+  .nav-logo span { color:var(--accent-light); }
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.85rem; font-weight:400; letter-spacing:0.04em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color:#fff; }
+  .nav-cta { background:var(--accent); color:#fff; border:none; padding:0.55rem 1.4rem; font-family:'DM Sans',sans-serif; font-size:0.82rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; transition:background 0.2s; }
+  .nav-cta:hover { background:var(--accent-light); }
+
+  /* SHARED PAGE COMPONENTS */
+  .page-hero { padding-top:68px; background:var(--navy); min-height:52vh; display:flex; align-items:flex-end; position:relative; overflow:hidden; }
+  .page-hero-bg { position:absolute; inset:0; background-image:linear-gradient(rgba(30,107,172,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(30,107,172,0.06) 1px,transparent 1px); background-size:60px 60px; }
+  .page-hero-glow { position:absolute; top:-100px; right:-100px; width:700px; height:700px; border-radius:50%; background:radial-gradient(circle,rgba(30,107,172,0.14) 0%,transparent 65%); }
+  .page-hero-inner { position:relative; z-index:2; padding:5rem 8vw 4.5rem; max-width:1100px; margin:0 auto; width:100%; }
+  .breadcrumb { display:flex; align-items:center; gap:10px; font-size:0.78rem; color:rgba(255,255,255,0.4); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1.5rem; }
+  .breadcrumb a { color:rgba(255,255,255,0.4); text-decoration:none; }
+  .page-eyebrow { font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent-light); margin-bottom:1rem; }
+  .page-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:500; color:#fff; line-height:1.18; max-width:720px; margin-bottom:1rem; }
+  .page-subtitle { font-size:1rem; font-weight:300; color:rgba(255,255,255,0.6); line-height:1.7; max-width:600px; margin-bottom:2rem; }
+  .ip-hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(184,147,90,0.15); border:1px solid rgba(184,147,90,0.4); padding:0.45rem 1.2rem; }
+  .ip-hero-badge-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  .ip-hero-badge-text { font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); }
+  .gold-bar { height:4px; background:linear-gradient(90deg,var(--gold) 0%,var(--accent-light) 100%); }
+  .section-label { font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-bottom:0.8rem; }
+
+  /* ASSESSMENT INTRO */
+  .assess-intro { padding:5.5rem 8vw; }
+  .assess-intro-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:3fr 2fr; gap:5rem; align-items:start; }
+  .assess-headline { font-family:'Playfair Display',serif; font-size:clamp(1.5rem,2.4vw,2rem); font-weight:500; color:var(--navy); line-height:1.3; margin-bottom:1.5rem; }
+  .assess-body p { font-size:0.97rem; font-weight:300; color:var(--text-muted); line-height:1.85; margin-bottom:1.2rem; }
+  .assess-body p strong { font-weight:500; color:var(--navy); }
+  .assess-at-glance { background:var(--off-white); border:1px solid #D8D0C4; padding:2rem; }
+  .at-glance-title { font-size:0.78rem; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--navy); margin-bottom:1.5rem; padding-bottom:0.8rem; border-bottom:1px solid #D8D0C4; }
+  .at-glance-item { display:flex; gap:1rem; margin-bottom:1.2rem; align-items:start; }
+  .at-glance-label { font-size:0.78rem; font-weight:500; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; min-width:90px; padding-top:0.1rem; }
+  .at-glance-value { font-size:0.9rem; font-weight:400; color:var(--navy); line-height:1.5; }
+
+  /* WHAT THIS ANSWERS */
+  .answers-section { padding:5rem 8vw; background:var(--navy); }
+  .answers-inner { max-width:1100px; margin:0 auto; }
+  .answers-headline { font-family:'Playfair Display',serif; font-size:clamp(1.5rem,2.4vw,2rem); font-weight:500; color:#fff; line-height:1.3; margin-bottom:3rem; max-width:600px; }
+  .answers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(200,214,229,0.1); }
+  .answer-item { background:rgba(255,255,255,0.03); padding:2rem 1.8rem; border-bottom:2px solid transparent; transition:background 0.3s, border-color 0.3s; }
+  .answer-item:hover { background:rgba(255,255,255,0.08); border-bottom-color:var(--accent-light); }
+  .answer-verb { font-size:0.72rem; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-light); margin-bottom:0.7rem; }
+  .answer-text { font-size:0.9rem; font-weight:300; color:rgba(255,255,255,0.7); line-height:1.7; }
+
+  /* THEMES */
+  .themes-section { padding:5.5rem 8vw; background:var(--off-white); }
+  .themes-inner { max-width:1100px; margin:0 auto; }
+  .themes-header { margin-bottom:1rem; }
+  .themes-headline { font-family:'Playfair Display',serif; font-size:clamp(1.5rem,2.4vw,2rem); font-weight:500; color:var(--navy); line-height:1.3; }
+  .themes-note { font-size:0.88rem; font-weight:300; color:var(--text-muted); line-height:1.7; max-width:680px; margin-top:0.8rem; margin-bottom:3rem; font-style:italic; }
+  .themes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#D8D0C4; }
+  .theme-card { background:var(--warm-white); padding:2.2rem 2rem; }
+  .theme-num { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:400; color:var(--steel); line-height:1; margin-bottom:0.8rem; }
+  .theme-name { font-size:0.95rem; font-weight:500; color:var(--navy); margin-bottom:0.6rem; line-height:1.3; }
+  .theme-why { font-size:0.85rem; font-weight:300; color:var(--text-muted); line-height:1.7; }
+  .theme-weight { display:inline-block; font-size:0.72rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); background:rgba(30,107,172,0.08); padding:0.2rem 0.7rem; margin-bottom:0.7rem; }
+
+  /* STAKEHOLDER VALUE */
+  .stakeholder-section { padding:5rem 8vw; background:var(--warm-white); }
+  .stakeholder-inner { max-width:1100px; margin:0 auto; }
+  .stakeholder-headline { font-family:'Playfair Display',serif; font-size:clamp(1.5rem,2.4vw,2rem); font-weight:500; color:var(--navy); line-height:1.3; margin-bottom:3rem; }
+  .stakeholder-grid { display:flex; flex-direction:column; gap:1px; background:#D8D0C4; }
+  .stakeholder-row { background:var(--warm-white); display:grid; grid-template-columns:200px 1fr; gap:0; }
+  .stakeholder-role { padding:1.5rem 2rem; background:var(--off-white); display:flex; align-items:center; border-right:1px solid #D8D0C4; }
+  .role-text { font-size:0.88rem; font-weight:500; color:var(--navy); line-height:1.35; }
+  .stakeholder-value { padding:1.5rem 2rem; font-size:0.9rem; font-weight:300; color:var(--text-muted); line-height:1.7; }
+
+  /* IP SECTION */
+  .ip-section { padding:4rem 8vw; background:var(--navy-mid); }
+  .ip-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .ip-headline { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.2vw,1.9rem); font-weight:500; color:#fff; line-height:1.35; margin-bottom:1rem; }
+  .ip-body { font-size:0.92rem; font-weight:300; color:rgba(255,255,255,0.65); line-height:1.8; }
+  .ip-proof { display:flex; flex-direction:column; gap:1rem; }
+  .ip-proof-item { display:flex; gap:1rem; align-items:start; padding:1.2rem 1.5rem; border:1px solid rgba(200,214,229,0.15); }
+  .ip-proof-marker { color:var(--accent-light); font-size:1rem; flex-shrink:0; margin-top:0.1rem; }
+  .ip-proof-text { font-size:0.88rem; font-weight:300; color:rgba(255,255,255,0.7); line-height:1.6; }
+
+  /* CTA */
+  .cta-section { background:var(--navy); padding:6rem 8vw; text-align:center; position:relative; overflow:hidden; }
+  .cta-section::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px); background-size:80px 80px; }
+  .cta-inner { position:relative; z-index:2; max-width:640px; margin:0 auto; }
+  .cta-headline { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.5rem); font-weight:500; color:#fff; line-height:1.25; margin-bottom:1.2rem; }
+  .cta-sub { font-size:0.97rem; font-weight:300; color:rgba(255,255,255,0.65); line-height:1.8; margin-bottom:2.5rem; }
+  .btn-primary { background:var(--accent); color:#fff; padding:0.9rem 2.2rem; font-family:'DM Sans',sans-serif; font-size:0.88rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; border:none; cursor:pointer; transition:background 0.2s; text-decoration:none; display:inline-block; }
+  .btn-primary:hover { background:var(--accent-light); }
+  .btn-secondary { display:inline-block; margin-left:1.5rem; color:rgba(255,255,255,0.6); font-size:0.88rem; text-decoration:none; transition:color 0.2s; }
+  .btn-secondary:hover { color:#fff; }
+
+  /* NAV BETWEEN ASSESSMENTS */
+  .assess-nav { padding:2.5rem 8vw; background:var(--off-white); border-top:1px solid #D8D0C4; }
+  .assess-nav-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+  .assess-nav-label { font-size:0.75rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem; }
+  .assess-nav-name { font-size:0.95rem; font-weight:500; color:var(--navy); }
+  .assess-nav-link { text-decoration:none; }
+  .assess-nav-link:hover .assess-nav-name { color:var(--accent); }
+
+  footer { background:var(--navy); padding:2.5rem 8vw; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(200,214,229,0.1); }
+  .footer-logo { font-family:'Playfair Display',serif; font-size:0.95rem; color:rgba(255,255,255,0.5); }
+  .footer-copy { font-size:0.78rem; color:rgba(255,255,255,0.3); }
+
+  /* PAGE SWITCHER - simple tab nav for this demo */
+  .page-block { display:none; }
+  .page-block.active { display:block; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Morphis <span>Excellence Partners</span></div>
+  <ul class="nav-links">
+    <li><a href="about-us.html">About</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="maturity-assessments.html" class="active">Assessments</a></li>
+    <li><a href="#">Morphis Academy</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='contact.html'">Contact Us</button>
+</nav>
+
+<!-- ============================================================ -->
+<!-- ASSESSMENT 1: OPEX & CI -->
+<!-- ============================================================ -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="maturity-assessments.html">Assessments</a> <span>/</span> <span>OpEx &amp; CI</span></div>
+    <div class="page-eyebrow">Maturity Assessment</div>
+    <h1 class="page-title">Operational Excellence &amp; Continuous Improvement Maturity Assessment</h1>
+    <p class="page-subtitle">The broadest diagnostic in the Morphis portfolio — evaluating how deeply continuous improvement is embedded across your organisation, not just whether the tools exist.</p>
+    <div class="ip-hero-badge"><div class="ip-hero-badge-dot"></div><div class="ip-hero-badge-text">Morphis Proprietary Framework · v1.0</div></div>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<!-- INTRO -->
+<section class="assess-intro">
+  <div class="assess-intro-inner">
+    <div class="assess-body">
+      <div class="section-label">About This Assessment</div>
+      <h2 class="assess-headline">A diagnostic that tells you not just what tools you have — but whether they are actually working.</h2>
+      <p>The Operational Excellence &amp; Continuous Improvement Maturity Assessment is Morphis's flagship diagnostic. It evaluates how deeply continuous improvement principles are embedded across the organisation — across strategy, people, methodology, processes, technology and results.</p>
+      <p>Most organisations can list their CI tools. Fewer can honestly say those tools are applied consistently, that improvement activities are connected to strategic priorities, or that gains from last year's projects are still holding twelve months later. <strong>This assessment makes that gap visible — and measurable.</strong></p>
+      <p>The assessment is deliberately broad, covering the full system of OpEx rather than any single dimension. It is the natural starting point for any organisation beginning or resetting an improvement journey — and the strategic baseline for organisations that want to understand why their improvement programme is not delivering at the rate or scale they expected.</p>
+      <p>Results are structured around 6 themes and scored on a 0–100 scale across 5 maturity levels, producing an overall score, a theme-by-theme profile, and a prioritised improvement roadmap grounded in evidence rather than assumption.</p>
+    </div>
+    <div>
+      <div class="assess-at-glance">
+        <div class="at-glance-title">At a Glance</div>
+        <div class="at-glance-item"><div class="at-glance-label">Structure</div><div class="at-glance-value">6 Themes · 18 Subcategories · 60–75 Questions</div></div>
+        <div class="at-glance-item"><div class="at-glance-label">Scoring</div><div class="at-glance-value">0–100 overall · 5 maturity levels per theme</div></div>
+        <div class="at-glance-item"><div class="at-glance-label">Self-assessment</div><div class="at-glance-value">20–25 minutes</div></div>
+        <div class="at-glance-item"><div class="at-glance-label">Consultant-led</div><div class="at-glance-value">2–3 weeks including on-site diagnostic</div></div>
+        <div class="at-glance-item"><div class="at-glance-label">Target audience</div><div class="at-glance-value">Operations leaders, CI directors, plant managers, executive team</div></div>
+        <div class="at-glance-item"><div class="at-glance-label">Industry scope</div><div class="at-glance-value">Industry agnostic</div></div>
+        <div class="at-glance-item"><div class="at-glance-label">Output</div><div class="at-glance-value">Maturity score + theme profile + prioritised improvement roadmap</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT THIS ANSWERS -->
+<section class="answers-section">
+  <div class="answers-inner">
+    <div class="section-label" style="color:var(--accent-light);">What This Assessment Answers</div>
+    <h2 class="answers-headline">Six questions that most improvement programmes never stop to ask.</h2>
+    <div class="answers-grid">
+      <div class="answer-item"><div class="answer-verb">Diagnose</div><p class="answer-text">Provide an objective, evidence-based picture of OpEx maturity across 6 themes — free from internal bias and the politics that distort most internal assessments.</p></div>
+      <div class="answer-item"><div class="answer-verb">Prioritise</div><p class="answer-text">Identify the highest-leverage improvement gaps — the specific weaknesses that, if closed, will deliver the greatest strategic impact, rather than spreading effort thinly.</p></div>
+      <div class="answer-item"><div class="answer-verb">Align</div><p class="answer-text">Create shared understanding and common language across functions and leadership levels about what 'good' looks like and where the organisation currently stands.</p></div>
+      <div class="answer-item"><div class="answer-verb">Benchmark</div><p class="answer-text">Enable comparison against industry peers, sector best practices and world-class benchmarks — contextualising performance and anchoring target-setting in reality.</p></div>
+      <div class="answer-item"><div class="answer-verb">Roadmap</div><p class="answer-text">Provide the foundation for a prioritised improvement plan with clear actions, owners and timelines — translating findings into the next practical steps.</p></div>
+      <div class="answer-item"><div class="answer-verb">Track</div><p class="answer-text">Enable periodic re-assessment to measure genuine capability development over time — distinguishing real improvement from short-term performance variation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THEMES -->
+<section class="themes-section">
+  <div class="themes-inner">
+    <div class="themes-header">
+      <div class="section-label">Assessment Structure</div>
+      <h2 class="themes-headline">Six themes. Eighteen subcategories. One coherent picture.</h2>
+      <p class="themes-note">The themes below represent the six critical domains of operational excellence maturity. We share their names and purpose — the specific dimensions and questions within each theme are part of the Morphis proprietary framework and are not disclosed in advance. This is intentional: it protects the integrity of the assessment and ensures results reflect genuine organisational capability, not prepared responses.</p>
+    </div>
+    <div class="themes-grid">
+      <div class="theme-card">
+        <div class="theme-num">T1</div>
+        <div class="theme-weight">16% weighting</div>
+        <div class="theme-name">Strategy &amp; Governance</div>
+        <p class="theme-why">The foundation. Without strategic alignment and governance structures, operational excellence programmes drift — well-intentioned, poorly anchored. This theme assesses whether CI is embedded in the strategic agenda or treated as an operational initiative.</p>
+      </div>
+      <div class="theme-card">
+        <div class="theme-num">T2</div>
+        <div class="theme-weight">22% weighting</div>
+        <div class="theme-name">People &amp; Culture</div>
+        <p class="theme-why">The hardest dimension to build — and the one most often underinvested. Culture drives everything. This theme evaluates whether the organisation has the leadership commitment, employee engagement and psychological safety that improvement requires.</p>
+      </div>
+      <div class="theme-card">
+        <div class="theme-num">T3</div>
+        <div class="theme-weight">16% weighting</div>
+        <div class="theme-name">Methodology &amp; Tools</div>
+        <p class="theme-why">The technical foundation. This theme assesses not whether CI tools are in use, but whether they are applied consistently, correctly, and as part of a coherent improvement system that produces repeatable results.</p>
+      </div>
+      <div class="theme-card">
+        <div class="theme-num">T4</div>
+        <div class="theme-weight">22% weighting</div>
+        <div class="theme-name">Process Excellence</div>
+        <p class="theme-why">The operational core. This theme evaluates how effectively the organisation identifies, analyses and eliminates waste and inefficiency — turning improvement intent into measurable process performance gains.</p>
+      </div>
+      <div class="theme-card">
+        <div class="theme-num">T5</div>
+        <div class="theme-weight">12% weighting</div>
+        <div class="theme-name">Data &amp; Technology</div>
+        <p class="theme-why">The enabler layer. Data quality, analytics capability and technology utilisation determine the speed and precision with which improvement opportunities can be identified and tracked. Many organisations have invested in systems they are not using to their potential.</p>
+      </div>
+      <div class="theme-card">
+        <div class="theme-num">T6</div>
+        <div class="theme-weight">12% weighting</div>
+        <div class="theme-name">Results &amp; Sustainability</div>
+        <p class="theme-why">The proof. Improvement activities that do not produce measurable, sustained results are activity — not progress. This theme evaluates whether the organisation can demonstrate and sustain the outcomes of its CI investment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAKEHOLDER VALUE -->
+<section class="stakeholder-section">
+  <div class="stakeholder-inner">
+    <div class="section-label">Who This Is For</div>
+    <h2 class="stakeholder-headline">The value this assessment delivers — by role.</h2>
+    <div class="stakeholder-grid">
+      <div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">CEO / Executive Team</div></div>
+        <div class="stakeholder-value">Strategic alignment of the OpEx programme with business objectives; competitive benchmarking context; evidence base for improvement investment decisions at board level.</div>
+      </div>
+      <div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">Operations Director / VP</div></div>
+        <div class="stakeholder-value">An objective current-state picture, independent of internal narrative; clarity on the highest-priority gap areas; a structured basis for resource allocation and team focus decisions.</div>
+      </div>
+      <div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">Plant / Site Managers</div></div>
+        <div class="stakeholder-value">Site-level maturity score with theme-by-theme breakdown; clear improvement priorities relevant to their operating context; a structured roadmap with practical next steps.</div>
+      </div>
+      <div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">CI / OpEx Leaders</div></div>
+        <div class="stakeholder-value">A structured diagnosis framework that elevates CI conversations from programme activity to organisational capability; evidence base for programme design and resource justification.</div>
+      </div>
+      <div class="stakeholder-row">
+        <div class="stakeholder-role"><div class="role-text">Finance</div></div>
+        <div class="stakeholder-value">Quantified improvement opportunities connected to business outcomes; an ROI framework for OpEx investments; progress tracking tied to measurable capability development.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IP -->
+<section class="ip-section">
+  <div class="ip-inner">
+    <div>
+      <div class="section-label" style="color:var(--accent-light);">Why This Assessment Is Different</div>
+      <h2 class="ip-headline">Built from practitioner experience — not adapted from academic frameworks.</h2>
+      <p class="ip-body">The OpEx &amp; CI Maturity Assessment is a Morphis original. Every theme, subcategory and maturity level anchor reflects real-world improvement challenges observed across manufacturing, services, insurance and logistics operations — not textbook ideals. It is technology-agnostic, industry-agnostic, and designed to produce an actionable roadmap, not a score to file away.</p>
+    </div>
+    <div class="ip-proof">
+      <div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">Practitioner-developed: built from 20+ years of operational experience, not licensed methodology</div></div>
+      <div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">Industry-agnostic: calibrated across manufacturing, services, insurance, logistics and hospitality</div></div>
+      <div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">Actionable output: a prioritised roadmap, not a maturity label</div></div>
+      <div class="ip-proof-item"><div class="ip-proof-marker">→</div><div class="ip-proof-text">Portfolio-connected: results link directly to all other Morphis assessment tools</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT NAV -->
+<div class="assess-nav">
+  <div class="assess-nav-inner">
+    <div></div>
+    <a href="assessment-tpm.html" class="assess-nav-link" style="text-align:right;">
+      <div class="assess-nav-label">Next Assessment →</div>
+      <div class="assess-nav-name">TPM Maturity Assessment</div>
+    </a>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-headline">Ready to see where you actually stand?</h2>
+    <p class="cta-sub">Start with a conversation. We will explain what the assessment involves, what the output looks like, and whether a self-assessment or consultant-led diagnostic is right for your situation.</p>
+    <a href="contact.html" class="btn-primary">Request an Assessment</a>
+    <a href="maturity-assessments.html" class="btn-secondary">← Back to all assessments</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Morphis Excellence Partners Ltd</div>
+  <div class="footer-copy">Europe &amp; Middle East · morphisexcellence.com</div>
+</footer>
+
+</body>
+</html>

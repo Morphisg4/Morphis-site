@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulting – Morphis Excellence Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#0D1F3C; --navy-mid:#1A3460; --accent:#1E6BAC;
+    --accent-light:#4A9DD4; --steel:#C8D6E5; --off-white:#F7F5F0;
+    --warm-white:#FDFCFA; --text-muted:#6B7A8D; --gold:#B8935A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--navy);overflow-x:hidden;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,31,60,0.96);backdrop-filter:blur(8px);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid rgba(200,214,229,0.15);}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;letter-spacing:0.02em;}
+  .nav-logo span{color:var(--accent-light);}
+  .nav-links{display:flex;gap:2.5rem;list-style:none;}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover,.nav-links a.active{color:#fff;}
+  .nav-cta{background:var(--accent);color:#fff;border:none;padding:0.55rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;}
+  .nav-cta:hover{background:var(--accent-light);}
+
+  .page-hero{padding-top:68px;background:var(--navy);min-height:58vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;}
+  .page-hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(30,107,172,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(30,107,172,0.06) 1px,transparent 1px);background-size:60px 60px;}
+  .page-hero-glow{position:absolute;top:-100px;right:-100px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(30,107,172,0.14) 0%,transparent 65%);}
+  .page-hero-inner{position:relative;z-index:2;padding:5rem 8vw 4.5rem;max-width:1100px;margin:0 auto;width:100%;}
+  .breadcrumb{display:flex;align-items:center;gap:10px;font-size:0.78rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+  .breadcrumb a{color:rgba(255,255,255,0.4);text-decoration:none;}
+  .page-eyebrow{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-light);margin-bottom:1rem;}
+  .page-title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4vw,3.6rem);font-weight:500;color:#fff;line-height:1.18;max-width:780px;margin-bottom:1.5rem;}
+  .page-title em{font-style:italic;color:var(--accent-light);}
+  .page-intro{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,0.68);line-height:1.8;max-width:640px;}
+  .gold-bar{height:4px;background:linear-gradient(90deg,var(--gold) 0%,var(--accent-light) 100%);}
+  .section-label{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+
+  /* HOW WE WORK STRIP */
+  .how-strip{padding:5rem 8vw;background:var(--warm-white);}
+  .how-strip-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+  .how-headline{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:500;color:var(--navy);line-height:1.25;margin-bottom:1.5rem;}
+  .how-body p{font-size:0.97rem;font-weight:300;color:var(--text-muted);line-height:1.85;margin-bottom:1.2rem;}
+  .how-body p strong{font-weight:500;color:var(--navy);}
+  .how-principles{display:flex;flex-direction:column;gap:1px;background:#D8D0C4;}
+  .how-principle{background:var(--warm-white);padding:1.5rem 1.8rem;display:flex;gap:1.2rem;align-items:start;}
+  .how-principle-marker{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;color:var(--accent-light);flex-shrink:0;line-height:1.2;min-width:24px;}
+  .how-principle-text{font-size:0.9rem;font-weight:300;color:var(--text-muted);line-height:1.7;}
+  .how-principle-text strong{font-weight:500;color:var(--navy);}
+
+  /* SERVICES GRID */
+  .services-section{padding:5rem 8vw;background:var(--off-white);border-top:1px solid #D8D0C4;}
+  .services-inner{max-width:1100px;margin:0 auto;}
+  .services-header{margin-bottom:4rem;}
+  .services-headline{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:500;color:var(--navy);line-height:1.25;}
+  .services-sub{font-size:0.97rem;font-weight:300;color:var(--text-muted);line-height:1.8;max-width:620px;margin-top:0.8rem;}
+  .services-grid{display:flex;flex-direction:column;gap:1px;background:#D8D0C4;}
+  .service-row{background:var(--warm-white);display:grid;grid-template-columns:2fr 2fr 1fr;cursor:pointer;transition:background 0.3s;}
+  .service-row:hover{background:var(--navy);}
+  .service-main{padding:2.8rem 2.5rem;border-right:1px solid #D8D0C4;}
+  .service-row:hover .service-main{border-right-color:rgba(200,214,229,0.12);}
+  .service-tag{display:inline-block;font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);background:rgba(30,107,172,0.08);padding:0.25rem 0.8rem;margin-bottom:1rem;}
+  .service-row:hover .service-tag{color:var(--accent-light);background:rgba(74,157,212,0.15);}
+  .service-name{font-size:1.15rem;font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:0.8rem;transition:color 0.3s;}
+  .service-row:hover .service-name{color:#fff;}
+  .service-desc{font-size:0.9rem;font-weight:300;color:var(--text-muted);line-height:1.75;transition:color 0.3s;}
+  .service-row:hover .service-desc{color:rgba(255,255,255,0.65);}
+  .service-outcomes{padding:2.8rem 2rem;border-right:1px solid #D8D0C4;}
+  .service-row:hover .service-outcomes{border-right-color:rgba(200,214,229,0.12);}
+  .outcomes-label{font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;transition:color 0.3s;}
+  .service-row:hover .outcomes-label{color:rgba(255,255,255,0.4);}
+  .outcome-item{display:flex;gap:0.8rem;align-items:start;margin-bottom:0.8rem;}
+  .outcome-marker{color:var(--accent);font-size:0.9rem;flex-shrink:0;margin-top:0.1rem;transition:color 0.3s;}
+  .service-row:hover .outcome-marker{color:var(--accent-light);}
+  .outcome-text{font-size:0.85rem;font-weight:300;color:var(--text-muted);line-height:1.55;transition:color 0.3s;}
+  .service-row:hover .outcome-text{color:rgba(255,255,255,0.65);}
+  .service-action{display:flex;align-items:center;justify-content:center;}
+  .action-arrow{font-size:1.5rem;color:var(--steel);transition:color 0.3s,transform 0.3s;}
+  .service-row:hover .action-arrow{color:#fff;transform:translateX(6px);}
+  .ip-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(184,147,90,0.1);border:1px solid rgba(184,147,90,0.3);padding:0.3rem 0.8rem;margin-top:0.8rem;}
+  .ip-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .ip-badge-text{font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);}
+
+  /* ENGAGEMENT MODELS */
+  .engagement{padding:5.5rem 8vw;background:var(--navy);}
+  .engagement-inner{max-width:1100px;margin:0 auto;}
+  .engagement-header{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-bottom:4rem;align-items:end;}
+  .engagement-headline{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:500;color:#fff;line-height:1.25;}
+  .engagement-intro{font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.8;}
+  .models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(200,214,229,0.1);}
+  .model-card{background:rgba(255,255,255,0.03);padding:2.5rem 2rem;border-bottom:2px solid transparent;transition:background 0.3s,border-color 0.3s;}
+  .model-card:hover{background:rgba(255,255,255,0.08);border-bottom-color:var(--gold);}
+  .model-name{font-size:1rem;font-weight:500;color:#fff;margin-bottom:0.8rem;line-height:1.35;}
+  .model-desc{font-size:0.88rem;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.75;}
+  .model-tag{display:inline-block;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-light);background:rgba(74,157,212,0.12);padding:0.25rem 0.7rem;margin-bottom:1rem;}
+
+  /* SECTORS */
+  .sectors{padding:4.5rem 8vw;background:var(--off-white);border-top:1px solid #D8D0C4;}
+  .sectors-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 3fr;gap:4rem;align-items:center;}
+  .sectors-label{font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);}
+  .sectors-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#D8D0C4;}
+  .sector-item{background:var(--off-white);padding:1.5rem 2rem;}
+  .sector-name{font-size:1rem;font-weight:500;color:var(--navy);margin-bottom:0.4rem;}
+  .sector-note{font-size:0.85rem;font-weight:300;color:var(--text-muted);line-height:1.6;}
+
+  /* CTA */
+  .cta-section{background:var(--navy-mid);padding:6rem 8vw;text-align:center;position:relative;overflow:hidden;}
+  .cta-section::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:80px 80px;}
+  .cta-inner{position:relative;z-index:2;max-width:640px;margin:0 auto;}
+  .cta-headline{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:500;color:#fff;line-height:1.25;margin-bottom:1.2rem;}
+  .cta-sub{font-size:0.97rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:2.5rem;}
+  .btn-primary{background:var(--accent);color:#fff;padding:0.9rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block;}
+  .btn-primary:hover{background:var(--accent-light);}
+  .btn-ghost-light{color:rgba(255,255,255,0.6);font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-left:1.5rem;transition:color 0.2s;}
+  .btn-ghost-light:hover{color:#fff;}
+
+  footer{background:var(--navy);padding:2.5rem 8vw;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(200,214,229,0.1);}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:0.95rem;color:rgba(255,255,255,0.5);}
+  .footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.3);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Morphis <span>Excellence Partners</span></div>
+  <ul class="nav-links">
+    <li><a href="about-us.html">About</a></li>
+    <li><a href="consulting.html" class="active">Consulting</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="maturity-assessments.html">Assessments</a></li>
+    <li><a href="#">Morphis Academy</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='contact.html'">Contact Us</button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Consulting</span></div>
+    <div class="page-eyebrow">Consulting Services</div>
+    <h1 class="page-title">Five areas of practice. <em>No filler. No stretched mandates.</em></h1>
+    <p class="page-intro">We work within a deliberately focused practice. Every service area reflects deep, proven expertise — built from years of leading this work from the inside. If a challenge falls outside our core, we will tell you before you engage us.</p>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<!-- HOW WE WORK -->
+<section class="how-strip">
+  <div class="how-strip-inner">
+    <div>
+      <div class="section-label">Our Consulting Approach</div>
+      <h2 class="how-headline">We work the way experienced operators think — not the way consulting firms are structured.</h2>
+      <div class="how-body">
+        <p>Every engagement at Morphis Excellence Partners is led by a principal with direct, senior experience in the discipline being addressed. There are no handoffs to delivery teams. No methodology applied before the situation is understood. No recommendations made without an honest assessment of what is actually happening and why.</p>
+        <p>We have been on the other side of the table. We know what a consulting engagement looks like when it is designed to generate follow-on work rather than to solve the problem and leave the organisation stronger. <strong>We design our engagements to do the opposite.</strong></p>
+        <p>Every piece of work ends with the client organisation more capable than when we arrived. That is not a values statement. It is how we define a successful engagement.</p>
+      </div>
+    </div>
+    <div class="how-principles">
+      <div class="how-principle">
+        <div class="how-principle-marker">→</div>
+        <div class="how-principle-text"><strong>Diagnose before prescribing.</strong> We never arrive with a predetermined solution. The diagnosis comes first — always. Even when the presenting problem looks familiar.</div>
+      </div>
+      <div class="how-principle">
+        <div class="how-principle-marker">→</div>
+        <div class="how-principle-text"><strong>Senior expertise throughout.</strong> The principal who wins the engagement delivers it. At every stage, not just at kickoff and final presentation.</div>
+      </div>
+      <div class="how-principle">
+        <div class="how-principle-marker">→</div>
+        <div class="how-principle-text"><strong>Build capability, not dependence.</strong> We measure success by the organisation's ability to sustain results after we leave — not by the length of the engagement.</div>
+      </div>
+      <div class="how-principle">
+        <div class="how-principle-marker">→</div>
+        <div class="how-principle-text"><strong>Direct about what we find.</strong> Leadership teams receive honest findings. We do not soften conclusions to protect a relationship — because the relationship we value is built on credibility, not comfort.</div>
+      </div>
+      <div class="how-principle">
+        <div class="how-principle-marker">→</div>
+        <div class="how-principle-text"><strong>Focused on outcomes, not activities.</strong> Workshops run, decks produced and training delivered are not outcomes. Sustained performance improvement is. We track and report on the former only in service of the latter.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="services-inner">
+    <div class="services-header">
+      <div class="section-label">Our Services</div>
+      <h2 class="services-headline">Five practice areas. Each one chosen because we are genuinely expert in it.</h2>
+      <p class="services-sub">Hover to explore each service. Click to go to the full service page.</p>
+    </div>
+    <div class="services-grid">
+
+      <!-- OpEx -->
+      <div class="service-row" onclick="location.href='consulting-opex.html'">
+        <div class="service-main">
+          <div class="service-tag">Core Practice</div>
+          <div class="service-name">Operational Excellence — Programme Design &amp; Implementation</div>
+          <p class="service-desc">Design and deploy enterprise-wide OpEx programmes from the ground up — or diagnose and reset programmes that have stalled. We build the system, the culture and the capability that make continuous improvement self-sustaining, not initiative-dependent.</p>
+        </div>
+        <div class="service-outcomes">
+          <div class="outcomes-label">What this delivers</div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">A functioning improvement system — not a training programme</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Measurable productivity and quality gains</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Internal capability that sustains after we leave</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Cultural shift toward continuous improvement</div></div>
+        </div>
+        <div class="service-action"><div class="action-arrow">→</div></div>
+      </div>
+
+      <!-- Change Management -->
+      <div class="service-row" onclick="location.href='consulting-change.html'">
+        <div class="service-main">
+          <div class="service-tag">Proprietary Methodology</div>
+          <div class="service-name">Change Management — Accelerate and Sustain Change</div>
+          <p class="service-desc">Managing the human side of transformation so that hard-won gains are not eroded when attention moves on. Built on our own proprietary change framework — developed from leading transformation from the inside across multiple sectors and geographies.</p>
+          <div class="ip-badge"><div class="ip-badge-dot"></div><div class="ip-badge-text">Morphis Proprietary Framework</div></div>
+        </div>
+        <div class="service-outcomes">
+          <div class="outcomes-label">What this delivers</div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Higher and faster adoption of new ways of working</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Resistance identified and managed — not suppressed</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Leadership sponsorship that is active, not symbolic</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Changes that hold at 12 and 24 months</div></div>
+        </div>
+        <div class="service-action"><div class="action-arrow">→</div></div>
+      </div>
+
+      <!-- Operational Efficiency -->
+      <div class="service-row" onclick="location.href='consulting-efficiency.html'">
+        <div class="service-main">
+          <div class="service-tag">Process &amp; Performance</div>
+          <div class="service-name">Operational Efficiency &amp; Process Optimisation</div>
+          <p class="service-desc">End-to-end process assessment, root cause resolution and performance improvement — eliminating cost and friction while raising output quality and customer satisfaction. Evidence-based, fact-led, and focused on sustainable gains rather than one-time fixes.</p>
+        </div>
+        <div class="service-outcomes">
+          <div class="outcomes-label">What this delivers</div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Significant reduction in end-to-end cycle time</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Productivity improvement with measurable output</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Lower operating cost with no quality compromise</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Improved customer experience at every touchpoint</div></div>
+        </div>
+        <div class="service-action"><div class="action-arrow">→</div></div>
+      </div>
+
+      <!-- Hoshin -->
+      <div class="service-row" onclick="location.href='consulting-hoshin.html'">
+        <div class="service-main">
+          <div class="service-tag">Strategy Execution</div>
+          <div class="service-name">Hoshin Kanri — Strategy Definition &amp; Cascade</div>
+          <p class="service-desc">Translate strategic ambition into organisational action. We deploy the FastHoshin methodology to align every level of the business around breakthrough objectives — from board-level priorities to frontline daily management — and ensure disciplined, measurable execution.</p>
+        </div>
+        <div class="service-outcomes">
+          <div class="outcomes-label">What this delivers</div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Strategic priorities cascaded into operational action</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Breakthrough objectives with credible delivery roadmaps</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Alignment from board to frontline — not just on paper</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Governance system that makes strategy execution visible</div></div>
+        </div>
+        <div class="service-action"><div class="action-arrow">→</div></div>
+      </div>
+
+      <!-- Process Mgmt & KPIs -->
+      <div class="service-row" onclick="location.href='consulting-kpi-process.html'">
+        <div class="service-main">
+          <div class="service-tag">Performance Management</div>
+          <div class="service-name">Process Management &amp; KPIs</div>
+          <p class="service-desc">Establish the governance, metrics and performance rhythms that keep operations accountable and give leadership early warning of problems — before they become crises. From KPI framework design to process ownership and management review systems.</p>
+        </div>
+        <div class="service-outcomes">
+          <div class="outcomes-label">What this delivers</div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">KPI framework aligned vertically and horizontally</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Process ownership with clear accountability</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Management rhythms that drive action, not just reporting</div></div>
+          <div class="outcome-item"><div class="outcome-marker">→</div><div class="outcome-text">Performance visibility that reaches every relevant level</div></div>
+        </div>
+        <div class="service-action"><div class="action-arrow">→</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT MODELS -->
+<section class="engagement">
+  <div class="engagement-inner">
+    <div class="engagement-header">
+      <div>
+        <div class="section-label" style="color:var(--accent-light);">How We Engage</div>
+        <h2 class="engagement-headline">We adapt our model to what the situation actually requires.</h2>
+      </div>
+      <p class="engagement-intro">There is no standard engagement template at Morphis Excellence Partners. The scope, depth, duration and format of every engagement is determined by the diagnostic — not by a service catalogue. That said, most of our work falls into one of three patterns.</p>
+    </div>
+    <div class="models-grid">
+      <div class="model-card">
+        <div class="model-tag">Diagnostic</div>
+        <div class="model-name">Assessment &amp; Roadmap</div>
+        <p class="model-desc">A structured diagnostic — using our proprietary assessment frameworks or a bespoke diagnostic approach — leading to a clear findings presentation and a prioritised improvement roadmap. The starting point for most new client relationships. Typically 2–6 weeks.</p>
+      </div>
+      <div class="model-card">
+        <div class="model-tag">Implementation</div>
+        <div class="model-name">Programme Design &amp; Delivery</div>
+        <p class="model-desc">End-to-end design and implementation of an improvement programme — from strategic framing and architecture through to on-the-floor deployment, capability building and results tracking. Engagements typically run 6–18 months depending on scope and ambition.</p>
+      </div>
+      <div class="model-card">
+        <div class="model-tag">Advisory</div>
+        <div class="model-name">Ongoing Senior Advisory</div>
+        <p class="model-desc">Structured access to Morphis principal expertise on a retained basis — supporting internal programme teams, providing challenge and course correction, and bringing the external perspective that is hard to maintain when you are inside the work. Monthly or quarterly cadence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="sectors">
+  <div class="sectors-inner">
+    <div>
+      <div class="sectors-label">Sector Experience</div>
+    </div>
+    <div class="sectors-grid">
+      <div class="sector-item">
+        <div class="sector-name">Financial Services</div>
+        <div class="sector-note">Operations, claims, back office and distribution — from process improvement to full OpEx programme design.</div>
+      </div>
+      <div class="sector-item">
+        <div class="sector-name">Insurance</div>
+        <div class="sector-note">Claims operations, underwriting support, health and motor — with deep experience across both life and non-life.</div>
+      </div>
+      <div class="sector-item">
+        <div class="sector-name">Manufacturing</div>
+        <div class="sector-note">Production operations, TPM, logistics and supply chain — across asset-intensive and process manufacturing environments.</div>
+      </div>
+      <div class="sector-item">
+        <div class="sector-name">Hospitality</div>
+        <div class="sector-note">Service operations, customer experience and operational efficiency — in high-volume, quality-critical environments.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-headline">Not sure which service fits your situation?</h2>
+    <p class="cta-sub">Most engagements begin with a conversation — not a proposal. Tell us what you are trying to achieve and where the friction is. We will tell you honestly what we think, and whether we are the right people to help.</p>
+    <a href="contact.html" class="btn-primary">Speak to a Principal</a>
+    <a href="case-studies.html" class="btn-ghost-light">See our Case Studies →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Morphis Excellence Partners Ltd</div>
+  <div class="footer-copy">Europe &amp; Middle East · morphisexcellence.com</div>
+</footer>
+
+</body>
+</html>
